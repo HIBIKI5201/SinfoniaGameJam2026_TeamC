@@ -8,7 +8,12 @@ public class GroundPest : MonoBehaviour, IBulletTarget, IGameplayPausable, IPaus
 
     public void OnHitByBullet(AmmoType ammoType)
     {
+        if(ammoType == AmmoType.Fertilizer)
+        {
+            Debug.Log("特効ダメージ");
+        }
 
+        Destroy(gameObject);
     }
 
     public void Pause()
@@ -24,9 +29,5 @@ public class GroundPest : MonoBehaviour, IBulletTarget, IGameplayPausable, IPaus
     private void Update()
     {
         transform.position += Vector3.left * _moveSpeed * Time.deltaTime;
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
     }
 }
