@@ -8,20 +8,35 @@ using UnityEngine;
 public static class GameEvents
 {
     // プレイヤーHP
-    public static event Action<int, int> OnPlayerHpChanged; // (現在HP, 最大HP)
+    /// <summary>プレイヤーHPが変化したときの通知（現在HP, 最大HP）</summary>
+    public static event Action<int, int> OnPlayerHpChanged;
+    /// <summary>プレイヤーのHPが0以下になったときの通知</summary>
     public static event Action OnPlayerDead;
+
     // 弾・リロード・補充
-    public static event Action<AmmoType> OnAmmoSelected; // (選択中の弾種)
-    public static event Action<AmmoType, int, int, bool, bool> OnAmmoCountChanged; // (弾種, マガジン残弾, 予備残弾, 完全無限か, 予備無限か)
-    public static event Action<AmmoType, bool, float> OnReloadStateChanged; // (弾種, リロード中か, 進捗0~1)
-    public static event Action<AmmoType, int> OnAmmoRefilled; // (補充する弾種, 増やす弾数)
+    /// <summary>選択中の弾種が切り替わったときの通知（選択中の弾種）</summary>
+    public static event Action<AmmoType> OnAmmoSelected;
+    /// <summary>弾数が変化したときの通知（弾種, マガジン残弾, 予備残弾, 完全無限か, 予備無限か）</summary>
+    public static event Action<AmmoType, int, int, bool, bool> OnAmmoCountChanged;
+    /// <summary>リロード状態や進捗が変わったときの通知（弾種, リロード中か, 進捗0~1）</summary>
+    public static event Action<AmmoType, bool, float> OnReloadStateChanged;
+    /// <summary>ショップ購入などで弾が補充されたときの通知（補充する弾種, 増やす弾数）</summary>
+    public static event Action<AmmoType, int> OnAmmoRefilled;
+
     // 収穫・お金
-    public static event Action<int, Vector3> OnCropHarvested; // (獲得金額, 収穫したワールド座標)
-    public static event Action<int, int> OnMoneyChanged; // (累計出荷額, 所持金)
+    /// <summary>作物が育ち切って自動収穫されたときの通知（獲得金額, 収穫したワールド座標）</summary>
+    public static event Action<int, Vector3> OnCropHarvested;
+    /// <summary>累計出荷額や所持金が変化したときの通知（累計出荷額, 所持金）</summary>
+    public static event Action<int, int> OnMoneyChanged;
+
     // 周回・ショップ進行
-    public static event Action<int, int> OnLapChanged; // (現在周回, 最大周回数)
+    /// <summary>現在の周回数が変わったときの通知（現在周回, 最大周回数）</summary>
+    public static event Action<int, int> OnLapChanged;
+    /// <summary>プレイヤーがゴール地点に到達したときの通知</summary>
     public static event Action OnLapGoalReached;
-    public static event Action<int, int, int> OnLapSummaryReady; // (終了した周回, 逃げられた害獣数, 被害畑数)
+    /// <summary>周回終了時の集計が完了したときの通知（終了した周回, 逃げられた害獣数, 被害畑数）</summary>
+    public static event Action<int, int, int> OnLapSummaryReady;
+    /// <summary>ショップ画面から「次の周へ」が押されたときの通知</summary>
     public static event Action OnNextLapRequested;
 
     // 発火用メソッド（鳴らす側はこちらを呼ぶ）
