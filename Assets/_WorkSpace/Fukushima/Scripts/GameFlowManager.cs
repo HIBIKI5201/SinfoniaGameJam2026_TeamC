@@ -14,6 +14,9 @@ public class GameFlowManager : MonoBehaviour
     private bool _isGameFinished = false;
     /// <summary>周回間ショップで「次の周へ」待ちか？</summary>
     private bool _isInShop = false;
+    // プロパティ
+    /// <summary>プレイヤーが Esc でポーズ切替できる状態か</summary>
+    public bool CanUserPause => !_isGameFinished && !_isInShop;
     [Header("テスト用")]
     [Tooltip("ステージクリア時に残った害獣の数")]
     [SerializeField] private int _debugEscapedPests = 2;
