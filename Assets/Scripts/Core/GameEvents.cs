@@ -12,7 +12,7 @@ public static class GameEvents
     public static event Action OnPlayerDead;
     // 弾・リロード・補充
     public static event Action<AmmoType> OnAmmoSelected; // (選択中の弾種)
-    public static event Action<AmmoType, int, int, bool> OnAmmoCountChanged; // (弾種, 現在弾数, 最大弾数, 無限か)
+    public static event Action<AmmoType, int, int, bool, bool> OnAmmoCountChanged; // (弾種, マガジン残弾, 予備残弾, 完全無限か, 予備無限か)
     public static event Action<AmmoType, bool, float> OnReloadStateChanged; // (弾種, リロード中か, 進捗0~1)
     public static event Action<AmmoType, int> OnAmmoRefilled; // (補充する弾種, 増やす弾数)
     // 収穫・お金
@@ -47,11 +47,13 @@ public static class GameEvents
     /// 弾数が変化した際に呼ぶデリゲート
     /// </summary>
     /// <param name="type"></param>
-    /// <param name="current"></param>
-    /// <param name="max"></param>
-    /// <param name="isInfinite"></param>
-    public static void RaiseAmmoCountChanged(AmmoType type, int current, int max, bool isInfinite)
-        => OnAmmoCountChanged?.Invoke(type, current, max, isInfinite);
+    /// <param name="currentInMag"></param>
+    /// <param name="reserveAmmo"></param>
+    /// <param name="isInfiniteAmmo"></param>
+    /// <param name="isInfiniteReserve"></param>
+    public static void RaiseAmmoCountChanged(
+        AmmoType type, int currentInMag, int reserveAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
+        => OnAmmoCountChanged?.Invoke(type, currentInMag, reserveAmmo, isInfiniteAmmo, isInfiniteReserve);
     /// <summary>
     /// 弾をリロードしている場合に呼ぶデリゲート
     /// </summary>
