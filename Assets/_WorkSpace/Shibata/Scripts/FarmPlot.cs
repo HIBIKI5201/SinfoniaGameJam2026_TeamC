@@ -20,30 +20,21 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// <param name="ammoType">当たった弾のAmmoType</param>
     public void OnHitByBullet(AmmoType ammoType)
     {
-        Debug.Log(ammoType + "になりました");
-        Color c = Color.white;
-
         switch (_plotState)
         {
             case PlotState.Empty when ammoType == AmmoType.Seed:
-                c = Color.black;
                 _plotState = PlotState.Seeded;
                 break;
             case PlotState.Seeded when ammoType == AmmoType.Water:
-                c = Color.azure;
                 _plotState = PlotState.Sprout;
                 break;
             case PlotState.Sprout when ammoType == AmmoType.Fertilizer:
-                c = Color.red;
                 _plotState = PlotState.Grown;
                 break;
             case PlotState.Grown:
                 _plotState = PlotState.Empty;
-                Debug.Log("収穫:" + _amount + "円利益");
                 GameEvents.RaiseCropHarvested(_amount, transform.position);
                 break;
         }
-
-        GetComponent<SpriteRenderer>().color = c;
     }
 }
