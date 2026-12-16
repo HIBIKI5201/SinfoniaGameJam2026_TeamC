@@ -5,6 +5,9 @@ public class GameFlowManager : MonoBehaviour
 {
     [Tooltip("最大周回数")]
     [SerializeField] private int _maxLap = 4;
+    [Header("参照")]
+    [SerializeField] private EconomyManager _economyManager;
+    [SerializeField] private SceneTransitionManager _sceneTransitionManager;
     /// <summary>現在の周回数</summary>
     private int _currentLap = 1;
     /// <summary>クリア・ゲームオーバー済みか？</summary>
@@ -51,8 +54,13 @@ public class GameFlowManager : MonoBehaviour
 
         if (_currentLap >=  _maxLap)
         {
-            _isGameFinished = true;
+            _isGameFinished = true;                                                         // ゴールフラグを立てる
+            // スコア保存
+            int score = _economyManager != null ? _economyManager.TotalShipmentScore : 0;   // スコアを EconomyManager から読み取る
+            GameResultData.SetResult(score, true, _currentLap);                             // リザルトデータを保存する
             Debug.Log("4周完走 クリア");
+            // リザルトシーンへ遷移
+            if (_sceneTransitionManager != null) _sceneTransitionManager.GoToResult();
         }   // 最大周回数に達した場合
         else
         {
@@ -81,9 +89,14 @@ public class GameFlowManager : MonoBehaviour
     /// </summary>
     private void HandlePlayerDead()
     {
-        if (_isGameFinished) return;                // ゲームがすでに終了していれば抜ける
-        _isGameFinished = true;                     // ゲーム終了を真に
-        Fermata.SetPause<IGameplayPausable>(true);  // プレイを一時停止
+        if (_isGameFinished) return;                                                    // ゲームがすでに終了していれば抜ける
+        _isGameFinished = true;                                                         // ゲーム終了を真に
+        Fermata.SetPause<IGameplayPausable>(true);                                      // プレイを一時停止
+        // スコア保存
+        int score = _economyManager != null ? _economyManager.TotalShipmentScore : 0;   // スコアを EconomyManager から読み取る
+        GameResultData.SetResult(score, false, _currentLap);                            // リザルトデータを保存する   
         Debug.Log("HP 0 途中終了");
+        // リザルトシーンへ遷移       
+        if (_sceneTransitionManager != null) _sceneTransitionManager.GoToResult();
     }
 }
