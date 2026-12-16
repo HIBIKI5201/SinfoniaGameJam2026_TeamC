@@ -7,4 +7,8 @@ public enum SceneListEnum : int
     None = 0,
     /// <summary> SampleSceneを表す。 </summary>
     SampleScene = 1,
+    /// <summary> TitleTestSceneを表す。 </summary>
+    TitleTestScene = 2,
+    /// <summary> GameTestSceneを表す。 </summary>
+    GameTestScene = 3,
 }
