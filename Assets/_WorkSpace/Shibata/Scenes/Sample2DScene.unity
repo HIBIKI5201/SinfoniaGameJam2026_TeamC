@@ -148,7 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a54e58d21c28f446826c9101e210c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypeChanger
-  _farmPlot: {fileID: 828290335}
+  _farmPlots:
+  - {fileID: 828290335}
+  - {fileID: 1237706948}
+  - {fileID: 827625807}
+  - {fileID: 1263544643}
+  - {fileID: 683737631}
+  _manager: {fileID: 1008246309}
 --- !u!4 &217714845
 Transform:
   m_ObjectHideFlags: 0
@@ -182,7 +188,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &683737630
 Transform:
   m_ObjectHideFlags: 0
@@ -333,7 +339,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &827625806
 Transform:
   m_ObjectHideFlags: 0
@@ -626,6 +632,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1008246308}
+  - component: {fileID: 1008246309}
   m_Layer: 0
   m_Name: Farms
   m_TagString: Untagged
@@ -653,6 +660,24 @@ Transform:
   - {fileID: 683737630}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1008246309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008246307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2ee6f8677a47e499f041cd751fca64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FarmFieldManager
+  _farmPlots:
+  - {fileID: 828290335}
+  - {fileID: 1237706948}
+  - {fileID: 827625807}
+  - {fileID: 1263544643}
+  - {fileID: 683737631}
 --- !u!1 &1237706946
 GameObject:
   m_ObjectHideFlags: 0
@@ -671,7 +696,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1237706947
 Transform:
   m_ObjectHideFlags: 0
@@ -822,7 +847,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1263544642
 Transform:
   m_ObjectHideFlags: 0
