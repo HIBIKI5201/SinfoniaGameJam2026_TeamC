@@ -39,6 +39,12 @@ public static class GameEvents
     /// <summary>ショップ画面から「次の周へ」が押されたときの通知</summary>
     public static event Action OnNextLapRequested;
 
+    // ポーズ
+    /// <summary>Escポーズ画面の開閉状態が変わったときの通知（true=ポーズ中 / false=解除）</summary>
+    public static event Action<bool> OnPauseMenuChanged;
+    /// <summary>ポーズ画面の「再開」ボタンなどが押されたときの通知</summary>
+    public static event Action OnPauseResumeRequested;
+
     // 発火用メソッド（鳴らす側はこちらを呼ぶ）
     /// <summary>
     /// プレイヤーのHPが変化した際に呼ぶデリゲート
@@ -123,4 +129,15 @@ public static class GameEvents
     /// </summary>
     public static void RaiseNextLapRequested()
         => OnNextLapRequested?.Invoke();
+    /// <summary>
+    /// Escポーズ画面の開閉状態が変わった際に呼ぶデリゲート
+    /// </summary>
+    /// <param name="isPaused"></param>
+    public static void RaisePauseMenuChanged(bool isPaused)
+        => OnPauseMenuChanged?.Invoke(isPaused);
+    /// <summary>
+    /// ポーズ画面から再開が押された際に呼ぶデリゲート
+    /// </summary>
+    public static void RaisePauseResumeRequested()
+        => OnPauseResumeRequested?.Invoke();
 }
