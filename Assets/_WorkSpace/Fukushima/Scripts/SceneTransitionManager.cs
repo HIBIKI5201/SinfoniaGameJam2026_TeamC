@@ -3,6 +3,7 @@ using SymphonyFramework.AttaccaModule;
 using SymphonyFramework.FermataModule;
 using UnityEngine.SceneManagement;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// シーン遷移を行うクラス
@@ -49,6 +50,13 @@ public class SceneTransitionManager : MonoBehaviour
                 {
                     light2D.enabled = false;
                 }
+            }
+
+            // 同じ理由で、EventSystem が2つになる警告も防ぐ（今のシーンの分を止める）
+            // ※AudioListener は止めない（止めるとボタンのクリック音が聞こえなくなるため）
+            foreach (var eventSystem in FindObjectsByType<EventSystem>(FindObjectsSortMode.None))
+            {
+                eventSystem.enabled = false;
             }
 
             await Attacca.LoadAsync(targetScene.ToString(), mode: LoadSceneMode.Single);

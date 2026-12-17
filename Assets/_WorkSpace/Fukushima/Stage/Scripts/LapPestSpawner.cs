@@ -168,7 +168,8 @@ public class LapPestSpawner : MonoBehaviour
 
             usedXs.Add(x);
             float y = Random.Range(minY, maxY);
-            GameObject pest = Instantiate(prefab, new Vector3(x, y, 0f), Quaternion.identity);
+            // 自分の子として作る（シーン遷移の途中で前のシーンに作られて、一緒に消えるのを防ぐ）
+            GameObject pest = Instantiate(prefab, new Vector3(x, y, 0f), Quaternion.identity, transform);
             _spawnedPests.Add(pest);
         }
     }
