@@ -10,6 +10,8 @@ public class Bullet : MonoBehaviour, IGameplayPausable
 {
     [Tooltip("当たらなかったときに自動で消えるまでの時間（秒）")]
     [SerializeField] private float _lifeTime = 5f;
+    [Tooltip("畑・害獣に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
+    [SerializeField] private GameObject _hitEffectPrefab;
 
     private Rigidbody2D _rb;
     private SpriteRenderer _spriteRenderer;
@@ -64,6 +66,7 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         {
             _hasHit = true;
             target.OnHitByBullet(_ammoType);
+            SpawnHitEffect();
             Destroy(gameObject);
             return;
         }
@@ -102,5 +105,19 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         _isPaused = false;
         _rb.simulated = true;
         _rb.linearVelocity = _savedVelocity;
+    }
+
+    /// <summary>
+    /// 当たった場所に、弾の色のしぶきを1回出す
+    /// </summary>
+    private void SpawnHitEffect()
+    {
+        if (_hitEffectPrefab == null) return;
+        GameObject effect = Instantiate(_hitEffectPrefab, transform.position, Quaternion.identity);
+        // 演出に色を変える仕組み（OneShotSpriteEffect）があれば、弾と同じ色にする
+        if (_spriteRenderer != null && effect.TryGetComponent<OneShotSpriteEffect>(out OneShotSpriteEffect oneShot))
+        {
+            oneShot.SetColor(_spriteRenderer.color);
+        }
     }
 }

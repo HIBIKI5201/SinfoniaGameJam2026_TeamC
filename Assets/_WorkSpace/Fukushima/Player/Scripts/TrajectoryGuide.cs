@@ -25,9 +25,13 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
     [SerializeField] private float _dotScale = 0.6f;
     [Tooltip("点の描画順（大きいほど手前）")]
     [SerializeField] private int _sortingOrder = 20;
+    [Tooltip("点のまわりに付ける黒いふちの大きさ（点の何倍か。1 以下ならふちを付けない）")]
+    [SerializeField] private float _outlineScale = 1.6f;
 
     /// <summary>作った点（毎フレーム位置だけ動かして使い回す）</summary>
     private SpriteRenderer[] _dots;
+    /// <summary>点の後ろに置く黒いふち（明るい背景でも点が見えるようにする。無いときは null）</summary>
+    private SpriteRenderer[] _outlines;
     /// <summary>今の点の色</summary>
     private Color _dotColor = Color.white;
     /// <summary>ポーズ中か</summary>
@@ -40,6 +44,7 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
     {
         // 点を最初に全部作っておく（毎フレーム作ったり消したりしない）
         _dots = new SpriteRenderer[_dotCount];
+        _outlines = new SpriteRenderer[_dotCount];
         for (int i = 0; i < _dotCount; i++)
         {
             GameObject dot = new GameObject($"Dot_{i:00}");
@@ -49,6 +54,18 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
             dotRenderer.sprite = _dotSprite;
             dotRenderer.sortingOrder = _sortingOrder;
             _dots[i] = dotRenderer;
+            if (_outlineScale > 1f)
+            {
+                // 点の子に、ひと回り大きい黒い点を点の後ろ（描画順 -1）に置いてふちにする
+                GameObject outline = new GameObject("Outline");
+                outline.transform.SetParent(dot.transform, false);
+                outline.transform.localScale = Vector3.one * _outlineScale;
+                SpriteRenderer outlineRenderer = outline.AddComponent<SpriteRenderer>();
+                outlineRenderer.sprite = _dotSprite;
+                outlineRenderer.sortingOrder = _sortingOrder - 1;
+                outlineRenderer.color = Color.black;
+                _outlines[i] = outlineRenderer;
+            }
         }
     }
 
@@ -76,6 +93,11 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
             Color color = _dotColor;
             color.a = Mathf.Lerp(0.9f, 0.3f, (float)i / _dots.Length);
             _dots[i].color = color;
+            if (_outlines[i] != null)
+            {
+                // ふちも点と同じだけ薄くする
+                _outlines[i].color = new Color(0f, 0f, 0f, color.a);
+            }
         }
     }
 
@@ -122,6 +144,14 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
         foreach (SpriteRenderer dot in _dots)
         {
             dot.enabled = isVisible;
+        }
+
+        foreach (SpriteRenderer outline in _outlines)
+        {
+            if (outline != null)
+            {
+                outline.enabled = isVisible;
+            }
         }
     }
 }
