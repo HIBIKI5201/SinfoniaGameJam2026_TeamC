@@ -296,6 +296,7 @@ MonoBehaviour:
   _dotScale: 0.8
   _sortingOrder: 20
   _outlineScale: 1.6
+  _groundY: -0.5
 --- !u!1 &3947325055816106794
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,7 +352,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 3
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 3
@@ -425,8 +426,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAutoRunner
   _inputActions: {fileID: -944628639613478452, guid: bcf860299825a8f49949a71b1c8be475, type: 3}
-  _runSpeed: 5
-  _jumpVelocity: 12
+  _runSpeed: 2.5
+  _jumpHeight: 2.5
+  _jumpDistance: 4.5
   _jumpCutMultiplier: 0.5
   _groundCheck: {fileID: 4205167184058119142}
   _groundCheckRadius: 0.1
@@ -443,7 +445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cc60740e28a2f74ba026cddb5611d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  _maxHp: 3
+  _maxHp: 5
   _invincibleSeconds: 1.2
   _bodyRenderer: {fileID: 7601843740445927159}
   _blinkRate: 10

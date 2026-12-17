@@ -14,10 +14,12 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
     [SerializeField] private InputActionAsset _inputActions;
 
     [Header("走る・跳ぶ")]
-    [Tooltip("右へ走る速さ")]
-    [SerializeField] private float _runSpeed = 5f;
-    [Tooltip("ジャンプした瞬間の上向きの速さ")]
-    [SerializeField] private float _jumpVelocity = 12f;
+    [Tooltip("右へ走る速さ（アニメーションに合わせるため 2 より小さくしない）")]
+    [SerializeField, Min(MinRunSpeed)] private float _runSpeed = 5f;
+    [Tooltip("ジャンプの高さ（足元から何マス上まで跳ぶか）")]
+    [SerializeField, Min(0.5f)] private float _jumpHeight = 2.5f;
+    [Tooltip("1回のジャンプで前へ進む距離（マス）。長くするほど角度がなだらかになり、ふわっと長く跳ぶ。横の速さは走る速さのまま変わらない")]
+    [SerializeField, Min(1f)] private float _jumpDistance = 4.5f;
     [Tooltip("上昇中にジャンプボタンを離したとき、上向きの速さに掛ける値（小さいほど低いジャンプ）")]
     [SerializeField] private float _jumpCutMultiplier = 0.5f;
 
@@ -31,12 +33,17 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
     [Tooltip("体のアニメーター（IsGrounded を渡す）")]
     [SerializeField] private Animator _bodyAnimator;
 
+    /// <summary>走る速さの下限（これより遅いと走りのアニメーションと合わない）</summary>
+    private const float MinRunSpeed = 2f;
+
     private Rigidbody2D _rb;
     private InputAction _jumpAction;
     /// <summary>ゲーム開始時の位置（次の周が始まったらここへ戻る）</summary>
     private Vector3 _startPosition;
     /// <summary>床の上にいるか</summary>
     private bool _isGrounded = false;
+    /// <summary>地上での重力の倍率（Rigidbody2D の Gravity Scale。着地したらこれに戻す）</summary>
+    private float _groundGravityScale;
     /// <summary>ポーズ中か</summary>
     private bool _isPaused = false;
     /// <summary>ポーズ直前の速度（再開したときに戻す）</summary>
@@ -50,6 +57,9 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
         _rb = GetComponent<Rigidbody2D>();
         _rb.freezeRotation = true;
         _startPosition = transform.position;
+        // Inspector で 2 より小さい値が入っていても、2 で走らせる
+        _runSpeed = Mathf.Max(_runSpeed, MinRunSpeed);
+        _groundGravityScale = _rb.gravityScale;
         if (_inputActions != null)
         {
             _jumpAction = _inputActions.FindAction("Player/Jump");
@@ -90,7 +100,14 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
     {
         if (_isPaused) return;
         _isGrounded = CheckGrounded();
-        // 横は一定の速さで右へ。縦は重力・ジャンプに任せる
+        // 床の上にいて上に動いていなければ（＝着地している）、重力を地上の強さに戻す
+        // ※跳んだ直後は足がまだ床に触れているが、上向きに動いているので戻さない
+        if (_isGrounded && _rb.linearVelocity.y <= 0f)
+        {
+            _rb.gravityScale = _groundGravityScale;
+        }
+
+        // 横はいつも走る速さで右へ（ジャンプ中も同じ）。縦は重力・ジャンプに任せる
         _rb.linearVelocity = new Vector2(_runSpeed, _rb.linearVelocity.y);
         if (_bodyAnimator != null)
         {
@@ -104,7 +121,18 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
     public void Jump()
     {
         if (_isPaused || !_isGrounded) return;
-        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpVelocity);
+
+        // 横の速さは走る速さのままなので、「前へ進む距離 ÷ 走る速さ」が空中にいる時間になる
+        float airTime = _jumpDistance / _runSpeed;
+        // その時間でちょうど「高さ」まで上がって降りてくる、上向きの速さと重力を求める
+        //   上向きの速さ = 4 × 高さ ÷ 空中にいる時間
+        //   重力の強さ   = 8 × 高さ ÷ (空中にいる時間 × 空中にいる時間)
+        float jumpSpeedY = 4f * _jumpHeight / airTime;
+        float gravity = 8f * _jumpHeight / (airTime * airTime);
+
+        // 空中の間だけ重力の倍率を変える（着地したら FixedUpdate で元に戻す）
+        _rb.gravityScale = gravity / Mathf.Abs(Physics2D.gravity.y);
+        _rb.linearVelocity = new Vector2(_runSpeed, jumpSpeedY);
         _isGrounded = false;
     }
 
@@ -165,6 +193,7 @@ public class PlayerAutoRunner : MonoBehaviour, IGameplayPausable
         transform.position = _startPosition;
         _rb.position = _startPosition;
         _rb.linearVelocity = Vector2.zero;
+        _rb.gravityScale = _groundGravityScale;   // ジャンプ中に戻されても、重力を地上の強さにする
         _savedVelocity = Vector2.zero;  // ポーズ中に戻されたとき、再開で前の速度が戻らないように
     }
 }
