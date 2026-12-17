@@ -250,6 +250,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 5896857095515798222, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_Color.a
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896857095515798222, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_Color.b
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896857095515798222, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_Color.g
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896857095515798222, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_Color.r
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 6698872794847839226, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_Name
       value: TitleCanvas
@@ -548,6 +564,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1651453256
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338024676116178991, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2363350154156543077, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1589152342}
+    - target: {fileID: 2363350154156543077, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _offsetY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6308627952486192322, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1589152342}
+    - target: {fileID: 6308627952486192322, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _offsetY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531281505886233261, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1589152342}
+    - target: {fileID: 6531281505886233261, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _offsetY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268943605191336306, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1589152342}
+    - target: {fileID: 8268943605191336306, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _offsetY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8645165597682917111, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1589152342}
+    - target: {fileID: 8645165597682917111, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: _offsetY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196313358532973670, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
+      propertyPath: m_Name
+      value: ParallaxBackground
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f5be6cf5d7f22742bc9f986377680b5, type: 3}
 --- !u!1 &1872786646
 GameObject:
   m_ObjectHideFlags: 0
@@ -680,6 +793,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1651453256}
   - {fileID: 1589152343}
   - {fileID: 1872786648}
   - {fileID: 575127047}
