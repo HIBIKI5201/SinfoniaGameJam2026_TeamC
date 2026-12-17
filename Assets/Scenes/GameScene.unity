@@ -407,54 +407,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daa91862b5e7cb94ebf9458b9eaadf1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LapPestSpawner
---- !u!1 &1327080235
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1327080237}
-  - component: {fileID: 1327080236}
-  m_Layer: 0
-  m_Name: GameEffectSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1327080236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327080235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47b16b1bf15666e4dbc8e08b4ad80949, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameEffectSpawner
-  _harvestEffectPrefab: {fileID: 7971318033637600602, guid: eb6219ab06df6cc44b8e35ae504f8843, type: 3}
-  _harvestColor: {r: 1, g: 0.85, b: 0.3, a: 1}
-  _harvestEffectScale: 1.5
-  _harvestOffsetY: 0.3
---- !u!4 &1327080237
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327080235}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1557407237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1146,4 +1098,3 @@ SceneRoots:
   - {fileID: 1633773065}
   - {fileID: 103199774}
   - {fileID: 1760688673}
-  - {fileID: 1327080237}
