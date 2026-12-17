@@ -10,43 +10,120 @@ public enum PlotState
 
 public class FarmPlot : MonoBehaviour, IBulletTarget
 {
+    [SerializeField, Header("完全に育つまでに水を当てる回数（肥料なら1発で育つ）"), Min(1)]
+    private int _waterHitsToGrow = 4;
+
     public PlotState PlotState => _plotState;
     private PlotState _plotState = PlotState.Empty;
     private int _amount = 500;
 
+    /// <summary>種まきしてから、水を当てた回数</summary>
+    private int _waterHitCount = 0;
+
+    /// <summary>種まきしてから、水を当てた回数（ゲージの表示に使う）</summary>
+    public int WaterHitCount => _waterHitCount;
+    /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う）</summary>
+    public int WaterHitsToGrow => _waterHitsToGrow;
+
     public void ResetState()
     {
         _plotState = PlotState.Empty;
+        _waterHitCount = 0;
         GetComponent<SpriteRenderer>().color = Color.white;
     }
 
     /// <summary>
     /// 弾ヒット時
+    /// 空の畑：種で種まき
+    /// 種・芽の畑：水なら1回分育つ（_waterHitsToGrow 回で完全に育つ）、肥料なら1発で完全に育つ
+    /// 育ち切った畑：どの弾でも収穫
     /// </summary>
     /// <param name="ammoType">当たった弾のAmmoType</param>
     public void OnHitByBullet(AmmoType ammoType)
     {
-        Color c = Color.white;
         switch (_plotState)
         {
-            case PlotState.Empty when ammoType == AmmoType.Seed:
-                c = Color.black;
-                _plotState = PlotState.Seeded;
+            case PlotState.Empty:
+                if (ammoType == AmmoType.Seed)
+                {
+                    _waterHitCount = 0;
+                    _plotState = PlotState.Seeded;
+                }
                 break;
-            case PlotState.Seeded when ammoType == AmmoType.Water:
-                c = Color.red;
-                _plotState = PlotState.Sprout;
-                break;
-            case PlotState.Sprout when ammoType == AmmoType.Fertilizer:
-                _plotState = PlotState.Grown;
-                c = Color.blue;
+            case PlotState.Seeded:
+            case PlotState.Sprout:
+                if (ammoType == AmmoType.Water)
+                {
+                    AddWater();
+                }
+                else if (ammoType == AmmoType.Fertilizer)
+                {
+                    _waterHitCount = _waterHitsToGrow;
+                    _plotState = PlotState.Grown;
+                }
                 break;
             case PlotState.Grown:
-                _plotState = PlotState.Empty;
-                GameEvents.RaiseCropHarvested(_amount, transform.position);
+                Harvest();
                 break;
         }
 
-        GetComponent<SpriteRenderer>().color = c;
+        GetComponent<SpriteRenderer>().color = GetStateColor(_plotState);
+    }
+
+    /// <summary>
+    /// プレイヤーが育ち切った畑に触れたら収穫する
+    /// ※育っている途中にプレイヤーが上にいて、そこで育ち切ったときも収穫できるよう Stay を使う
+    /// </summary>
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (_plotState != PlotState.Grown) return;
+        // プレイヤーかどうか（ダメージを受ける窓口を持っている or Player タグ。GoalTrigger と同じ見分け方）
+        bool isPlayer = other.TryGetComponent<IPlayerDamageable>(out _) || other.CompareTag("Player");
+        if (!isPlayer) return;
+        Harvest();
+    }
+
+    /// <summary>
+    /// 収穫する（畑を空に戻して、収穫のイベントを出す）
+    /// </summary>
+    private void Harvest()
+    {
+        ResetState();
+        GameEvents.RaiseCropHarvested(_amount, transform.position);
+    }
+
+    /// <summary>
+    /// 水を1回分あげる。必要な回数の半分で芽が出て、全部当てたら完全に育つ
+    /// </summary>
+    private void AddWater()
+    {
+        _waterHitCount = Mathf.Min(_waterHitCount + 1, _waterHitsToGrow);
+
+        if (_waterHitCount >= _waterHitsToGrow)
+        {
+            _plotState = PlotState.Grown;
+        }
+        else if (_waterHitCount * 2 >= _waterHitsToGrow)
+        {
+            _plotState = PlotState.Sprout;
+        }
+    }
+
+    /// <summary>
+    /// 状態ごとの色（見た目は FarmPlotVisual がドット絵で出すので、確認用）
+    /// </summary>
+    private Color GetStateColor(PlotState state)
+    {
+        switch (state)
+        {
+            case PlotState.Seeded:
+                return Color.black;
+            case PlotState.Sprout:
+                return Color.red;
+            case PlotState.Grown:
+                return Color.blue;
+            default:
+                return Color.white;
+        }
     }
 }

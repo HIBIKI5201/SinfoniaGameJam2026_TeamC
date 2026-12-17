@@ -14,6 +14,8 @@ public class StageRandomSpawner : MonoBehaviour
     private int _y = 0;
     [SerializeField, Header("岩同士の最低距離")]
     private float _minDistance = 1.5f;
+    [SerializeField, Header("スタート（リスポン位置）から最初の岩までの空き")]
+    private float _startMargin = 3f;
     [SerializeField,Header("ゴール")]
     private Transform _goalPos;
     [SerializeField, Header("1個あたりの最大試行回数")]
@@ -29,7 +31,7 @@ public class StageRandomSpawner : MonoBehaviour
     void SpawnRock()
     {
         int rockCount = Random.Range(_minRockCount, _maxRockCount + 1);
-        float minX = _startPos.x + 3;
+        float minX = _startPos.x + _startMargin;
         float maxX = _goalPos.position.x - 3;
 
         var spawnedXPos = new List<float>();
