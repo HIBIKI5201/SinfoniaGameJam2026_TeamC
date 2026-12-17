@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 4330311431551419487}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.04861112, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_LocalPosition: {x: 0, y: -0.111111104, z: 0}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8513579442687548882}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3105712750621908594, guid: d1ea081fd7e707b40ba1657188cf1b52, type: 3}
+  m_Sprite: {fileID: 404897883756998166, guid: 327c141629cc13948ad6c69fea091734, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -142,6 +142,18 @@ PrefabInstance:
     - target: {fileID: 4045484113950208247, guid: 468feb27218ab154fae2143a32fac1b4, type: 3}
       propertyPath: m_Name
       value: Rock_Visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616416108363178751, guid: 468feb27218ab154fae2143a32fac1b4, type: 3}
+      propertyPath: m_Size.x
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616416108363178751, guid: 468feb27218ab154fae2143a32fac1b4, type: 3}
+      propertyPath: m_Size.y
+      value: 0.7777778
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616416108363178751, guid: 468feb27218ab154fae2143a32fac1b4, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.111111104
       objectReference: {fileID: 0}
     - target: {fileID: 7542337858159471352, guid: 468feb27218ab154fae2143a32fac1b4, type: 3}
       propertyPath: m_Enabled
