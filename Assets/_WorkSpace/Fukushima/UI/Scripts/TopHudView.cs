@@ -1,0 +1,89 @@
+using TMPro;
+using UnityEngine;
+
+/// <summary>
+/// 画面上部の HUD（HP・周回・累計出荷額・所持金）を表示するクラス
+/// </summary>
+public class TopHudView : MonoBehaviour
+{
+    [Header("HP")]
+    [Tooltip("HP の数値を表示するテキスト")]
+    [SerializeField] private TMP_Text _hpText;
+    [Tooltip("HP バーの中身（Image Type = Filled）")]
+    [SerializeField] private UnityEngine.UI.Image _hpBarFill;
+
+    [Header("周回")]
+    [Tooltip("周回数（LAP 1 / 4）を表示するテキスト")]
+    [SerializeField] private TMP_Text _lapText;
+    [Tooltip("周回の進み具合バーの中身（Image Type = Filled）")]
+    [SerializeField] private UnityEngine.UI.Image _lapBarFill;
+
+    [Header("お金")]
+    [Tooltip("累計出荷額（スコア）を表示するテキスト")]
+    [SerializeField] private TMP_Text _scoreText;
+    [Tooltip("所持金を表示するテキスト")]
+    [SerializeField] private TMP_Text _walletText;
+
+    private void OnEnable()
+    {
+        GameEvents.OnPlayerHpChanged += HandlePlayerHpChanged;
+        GameEvents.OnLapChanged += HandleLapChanged;
+        GameEvents.OnMoneyChanged += HandleMoneyChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnPlayerHpChanged -= HandlePlayerHpChanged;
+        GameEvents.OnLapChanged -= HandleLapChanged;
+        GameEvents.OnMoneyChanged -= HandleMoneyChanged;
+    }
+
+    /// <summary>
+    /// HP が変わったときに数値とバーを更新する
+    /// </summary>
+    private void HandlePlayerHpChanged(int currentHp, int maxHp)
+    {
+        if (_hpText != null)
+        {
+            _hpText.text = $"HP {currentHp} / {maxHp}";
+        }
+
+        if (_hpBarFill != null)
+        {
+            // 最大HPが0のときに 0 で割らないようにする
+            _hpBarFill.fillAmount = maxHp > 0 ? (float)currentHp / maxHp : 0f;
+        }
+    }
+
+    /// <summary>
+    /// 周回が変わったときに数値とバーを更新する
+    /// </summary>
+    private void HandleLapChanged(int currentLap, int maxLap)
+    {
+        if (_lapText != null)
+        {
+            _lapText.text = $"LAP {currentLap} / {maxLap}";
+        }
+
+        if (_lapBarFill != null)
+        {
+            _lapBarFill.fillAmount = maxLap > 0 ? (float)currentLap / maxLap : 0f;
+        }
+    }
+
+    /// <summary>
+    /// 累計出荷額・所持金が変わったときにテキストを更新する
+    /// </summary>
+    private void HandleMoneyChanged(int totalShipmentScore, int walletMoney)
+    {
+        if (_scoreText != null)
+        {
+            _scoreText.text = $"SCORE {totalShipmentScore}";
+        }
+
+        if (_walletText != null)
+        {
+            _walletText.text = $"WALLET ${walletMoney}";
+        }
+    }
+}

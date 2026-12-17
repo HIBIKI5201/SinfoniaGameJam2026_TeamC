@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d8e43c9e096c24f88dd8b1690e808c, type: 3}
+  m_Name: FertilizerData
+  m_EditorClassIdentifier: Assembly-CSharp::AmmoData
+  ammoType: 2
+  displayName: Fertilizer
+  themeColor: {r: 0.4056604, g: 0.13875245, b: 0, a: 1}
+  isInfiniteAmmo: 0
+  isInfiniteReserve: 0
+  magazineSize: 5
+  maxReserveAmmo: 50
+  initialReserveAmmo: 0
+  cooldownSeconds: 0.25
+  reloadSeconds: 1.2
+  growthPower: 2
+  baseDamage: 1
+  canBuyInShop: 1
+  shopPrice: 1000
+  shopRefillAmount: 5
