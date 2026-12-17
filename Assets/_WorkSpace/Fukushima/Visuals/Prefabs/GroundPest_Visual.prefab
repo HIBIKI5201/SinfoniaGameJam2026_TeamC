@@ -449,6 +449,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.3
       objectReference: {fileID: 0}
+    - target: {fileID: 3479664187060976396, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      propertyPath: _moveSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -498,10 +502,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8670901450273643621}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2602157485573622910, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2862990518535843500}
   m_SourcePrefab: {fileID: 100100000, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
 --- !u!4 &735536783830342502 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
   m_PrefabInstance: {fileID: 9095668509464657105}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5652033431684646877 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3479664187060976396, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+  m_PrefabInstance: {fileID: 9095668509464657105}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6496150146007806127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adada44d06fa7314eba0ad7d89ae912d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundPest
+--- !u!1 &6496150146007806127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2602157485573622910, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+  m_PrefabInstance: {fileID: 9095668509464657105}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2862990518535843500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6496150146007806127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb081c771f52cae44926c1227881c41e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PestWakeByDistance
+  _mover: {fileID: 5652033431684646877}
+  _wakeDistance: 13

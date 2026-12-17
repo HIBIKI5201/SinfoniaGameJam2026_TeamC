@@ -10,7 +10,7 @@ public class Bullet : MonoBehaviour, IGameplayPausable
 {
     [Tooltip("当たらなかったときに自動で消えるまでの時間（秒）")]
     [SerializeField] private float _lifeTime = 5f;
-    [Tooltip("畑・害獣に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
+    [Tooltip("畑・害獣・床に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
     [SerializeField] private GameObject _hitEffectPrefab;
 
     private Rigidbody2D _rb;
@@ -73,8 +73,9 @@ public class Bullet : MonoBehaviour, IGameplayPausable
 
         // プレイヤー自身・ほかの弾・ゴールなどのトリガーは素通りする
         if (other.isTrigger || other.CompareTag("Player")) return;
-        // トリガーではないもの（床）に当たったら消える
+        // トリガーではないもの（床）に当たったら、演出を出して消える
         _hasHit = true;
+        SpawnHitEffect();
         Destroy(gameObject);
     }
 
@@ -108,7 +109,7 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     }
 
     /// <summary>
-    /// 当たった場所に、弾の色のしぶきを1回出す
+    /// 当たった場所に、弾の色の演出を1回出す
     /// </summary>
     private void SpawnHitEffect()
     {
@@ -118,6 +119,12 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         if (_spriteRenderer != null && effect.TryGetComponent<OneShotSpriteEffect>(out OneShotSpriteEffect oneShot))
         {
             oneShot.SetColor(_spriteRenderer.color);
+        }
+
+        // 多角形の破片の演出（PolygonImpactEffect）なら、破片を弾と同じ色にする
+        if (_spriteRenderer != null && effect.TryGetComponent<PolygonImpactEffect>(out PolygonImpactEffect polygonEffect))
+        {
+            polygonEffect.SetColor(_spriteRenderer.color);
         }
     }
 }
