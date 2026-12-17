@@ -86,6 +86,7 @@ public class GameAudioController : MonoBehaviour
         }
 
         source.clip = _bgmClip;
+        source.loop = true;     // BGM は最後まで流れたら最初に戻ってくり返す
         source.Play();
         _isPlayingBgm = true;
     }
