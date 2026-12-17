@@ -298,8 +298,8 @@ Transform:
   m_GameObject: {fileID: 8312685637518566624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.7583334, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 1.3833334, z: 0}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5692823151737965583}
@@ -334,8 +334,8 @@ Transform:
   m_GameObject: {fileID: 8867652420184764563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.020833313, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalPosition: {x: 0, y: 0.2666667, z: 0}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 735536783830342502}
@@ -437,6 +437,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: GroundPest_Visual
       objectReference: {fileID: 0}
+    - target: {fileID: 3388946743685638867, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      propertyPath: m_Size.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3388946743685638867, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      propertyPath: m_Size.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3388946743685638867, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3479664187060976396, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      propertyPath: _moveSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -486,10 +502,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8670901450273643621}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2602157485573622910, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2862990518535843500}
   m_SourcePrefab: {fileID: 100100000, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
 --- !u!4 &735536783830342502 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8363018066403534775, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
   m_PrefabInstance: {fileID: 9095668509464657105}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5652033431684646877 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3479664187060976396, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+  m_PrefabInstance: {fileID: 9095668509464657105}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6496150146007806127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adada44d06fa7314eba0ad7d89ae912d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundPest
+--- !u!1 &6496150146007806127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2602157485573622910, guid: 3b73d0ec27d048946981f469c0453555, type: 3}
+  m_PrefabInstance: {fileID: 9095668509464657105}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2862990518535843500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6496150146007806127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb081c771f52cae44926c1227881c41e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PestWakeByDistance
+  _mover: {fileID: 5652033431684646877}
+  _wakeDistance: 13

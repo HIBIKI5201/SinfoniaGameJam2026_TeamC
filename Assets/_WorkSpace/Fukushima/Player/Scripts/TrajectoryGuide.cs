@@ -27,6 +27,8 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
     [SerializeField] private int _sortingOrder = 20;
     [Tooltip("点のまわりに付ける黒いふちの大きさ（点の何倍か。1 以下ならふちを付けない）")]
     [SerializeField] private float _outlineScale = 1.6f;
+    [Tooltip("地面の上面の高さ。これより下に来た点は隠す（地面の中に点が描かれないようにする）")]
+    [SerializeField] private float _groundY = -0.5f;
 
     /// <summary>作った点（毎フレーム位置だけ動かして使い回す）</summary>
     private SpriteRenderer[] _dots;
@@ -88,7 +90,16 @@ public class TrajectoryGuide : MonoBehaviour, IGameplayPausable
         for (int i = 0; i < _dots.Length; i++)
         {
             float t = (i + 1) * _timeStep;
-            _dots[i].transform.position = GetPointAt(t);
+            Vector3 point = GetPointAt(t);
+            _dots[i].transform.position = point;
+            // 地面より下に来た点は隠す（地面より上なら見せる）
+            bool isAboveGround = point.y >= _groundY;
+            _dots[i].enabled = isAboveGround;
+            if (_outlines[i] != null)
+            {
+                _outlines[i].enabled = isAboveGround;
+            }
+
             // 先の点ほど少し薄くする
             Color color = _dotColor;
             color.a = Mathf.Lerp(0.9f, 0.3f, (float)i / _dots.Length);

@@ -262,4 +262,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   _lifeTime: 5
-  _hitEffectPrefab: {fileID: 3949474552138874603, guid: eb6219ab06df6cc44b8e35ae504f8843, type: 3}
+  _hitEffectPrefab: {fileID: 5125901113876584646, guid: d4d420b86e40a9247a9ae807ca38a3b4, type: 3}
