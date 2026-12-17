@@ -1,0 +1,106 @@
+using SymphonyFramework.FermataModule;
+using UnityEngine;
+
+/// <summary>
+/// 放物線を描いて飛ぶ弾。畑・害獣（IBulletTarget）に当たったら効果を与えて消える
+/// ※Rigidbody2D（Dynamic・重力あり）と CircleCollider2D（Is Trigger = ON）を付けること
+/// </summary>
+[RequireComponent(typeof(Rigidbody2D))]
+public class Bullet : MonoBehaviour, IGameplayPausable
+{
+    [Tooltip("当たらなかったときに自動で消えるまでの時間（秒）")]
+    [SerializeField] private float _lifeTime = 5f;
+
+    private Rigidbody2D _rb;
+    private SpriteRenderer _spriteRenderer;
+    /// <summary>この弾の種類</summary>
+    private AmmoType _ammoType;
+    /// <summary>もう何かに当たったか（2マス同時ヒット防止）</summary>
+    private bool _hasHit = false;
+    /// <summary>発射してからの飛行時間（秒。ポーズ中は進まない）</summary>
+    private float _flightTime = 0f;
+    /// <summary>ポーズ中か</summary>
+    private bool _isPaused = false;
+    /// <summary>ポーズ直前の速度（再開したときに戻す）</summary>
+    private Vector2 _savedVelocity;
+
+    /// <summary>この弾の種類</summary>
+    public AmmoType AmmoType => _ammoType;
+    /// <summary>発射してからの飛行時間（秒）</summary>
+    public float FlightTime => _flightTime;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void OnEnable()
+    {
+        Fermata.Register(this);
+    }
+
+    private void OnDisable()
+    {
+        Fermata.Unregister(this);
+    }
+
+    private void FixedUpdate()
+    {
+        if (_isPaused) return;
+        // 物理の1ステップごとに飛行時間を数える（重力による動きと同じ刻みで数えるため）
+        _flightTime += Time.fixedDeltaTime;
+        if (_flightTime >= _lifeTime)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (_hasHit) return;
+        // 畑・害獣など、弾が当たる対象なら効果を与えて消える
+        if (other.TryGetComponent<IBulletTarget>(out IBulletTarget target))
+        {
+            _hasHit = true;
+            target.OnHitByBullet(_ammoType);
+            Destroy(gameObject);
+            return;
+        }
+
+        // プレイヤー自身・ほかの弾・ゴールなどのトリガーは素通りする
+        if (other.isTrigger || other.CompareTag("Player")) return;
+        // トリガーではないもの（床）に当たったら消える
+        _hasHit = true;
+        Destroy(gameObject);
+    }
+
+    /// <summary>
+    /// 弾を発射する（種類・初速・色・重力の強さを決める）
+    /// </summary>
+    public void Launch(AmmoType ammoType, Vector2 velocity, Color color, float gravityScale)
+    {
+        _ammoType = ammoType;
+        _rb.gravityScale = gravityScale;
+        _rb.linearVelocity = velocity;
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.color = color;
+        }
+    }
+
+    public void Pause()
+    {
+        _isPaused = true;
+        _savedVelocity = _rb.linearVelocity;
+        _rb.simulated = false;
+    }
+
+    public void Resume()
+    {
+        if (!_isPaused) return;     // 止まっていないのに呼ばれたときは何もしない
+        _isPaused = false;
+        _rb.simulated = true;
+        _rb.linearVelocity = _savedVelocity;
+    }
+}
