@@ -137,7 +137,7 @@ public class DebugEventSender : MonoBehaviour
     /// 所持金を増加させる
     /// </summary>
     private void AddMoney()
-    {
+   {
         _walletMoney += _moneyIncrease;
 
         GameEvents.RaiseMoneyChanged(
@@ -147,6 +147,7 @@ public class DebugEventSender : MonoBehaviour
 
         Debug.Log($"所持金変更：{_walletMoney}");
     }
+   
 
     /// <summary>
     /// 周回リザルトを通知する

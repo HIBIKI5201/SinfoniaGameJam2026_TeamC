@@ -11,4 +11,6 @@ public enum SceneListEnum : int
     TitleTestScene = 2,
     /// <summary> GameTestSceneを表す。 </summary>
     GameTestScene = 3,
+    /// <summary> ShopTestSceneを表す。 </summary>
+    ShopTestScene = 4,
 }
