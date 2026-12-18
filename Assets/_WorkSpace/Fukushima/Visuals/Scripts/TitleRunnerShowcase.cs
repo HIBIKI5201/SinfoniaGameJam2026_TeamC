@@ -31,10 +31,7 @@ public class TitleRunnerShowcase : MonoBehaviour
 
     private void Awake()
     {
-        if (_camera == null)
-        {
-            _camera = Camera.main;
-        }
+        EnsureSceneCamera();
 
         if (_runnerAnimator != null)
         {
@@ -45,6 +42,7 @@ public class TitleRunnerShowcase : MonoBehaviour
 
     private void LateUpdate()
     {
+        EnsureSceneCamera();
         if (_camera == null) return;
         // ParallaxLayer（LateUpdate の実行順 100）より先に動かすので、この LateUpdate は既定の順番のままにする
         Transform cameraTransform = _camera.transform;
@@ -57,6 +55,30 @@ public class TitleRunnerShowcase : MonoBehaviour
         }
 
         LoopFieldSegments(cameraX);
+    }
+
+    /// <summary>
+    /// 自分と同じシーンにあるカメラを探す
+    /// ※Attacca のシーン切替では新旧シーンが一瞬同時に存在するため、
+    /// 　Awake で Camera.main を1回だけ取ると前のシーンのカメラを掴んでしまい、
+    /// 　前シーンが消えたあと _camera が null になって動かなくなるのを防ぐ
+    /// </summary>
+    private void EnsureSceneCamera()
+    {
+        if (_camera != null && _camera.gameObject.scene == gameObject.scene)
+        {
+            return;
+        }
+
+        _camera = null;
+        foreach (Camera cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        {
+            if (cam != null && cam.gameObject.scene == gameObject.scene)
+            {
+                _camera = cam;
+                return;
+            }
+        }
     }
 
     /// <summary>
