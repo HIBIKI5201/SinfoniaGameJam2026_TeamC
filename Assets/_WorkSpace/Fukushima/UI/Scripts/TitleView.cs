@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 
@@ -16,13 +17,17 @@ public class TitleView : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button _quitButton;
     [Tooltip("「あそびかた」パネルを開くボタン")]
     [SerializeField] private UnityEngine.UI.Button _howToPlayButton;
+    [Tooltip("「ランキング」パネルを開くボタン")]
+    [SerializeField] private UnityEngine.UI.Button _rankingButton;
 
-    [Header("あそびかた")]
+    [Header("あそびかた・ランキング")]
     [Tooltip("操作説明のパネル（HowToPlayView）")]
     [SerializeField] private HowToPlayView _howToPlayView;
+    [Tooltip("ランキングのパネル（RankingView）")]
+    [SerializeField] private RankingView _rankingView;
 
-    [Header("数字が入る文字（GameBalance から作って入れる）")]
-    [Tooltip("あそびかたのヒント1（育て方。水の回数が入る）")]
+    [Header("数字が入る文字（文章はそのまま、数字だけ GameBalance に同期）")]
+    [Tooltip("あそびかたのヒント1（育て方。「水◯回」の数字だけ GameBalance から自動反映）")]
     [SerializeField] private TMP_Text _growTipText;
     [Tooltip("あそびかたのヒント2（害獣を倒すともらえる肥料の数が入る）")]
     [SerializeField] private TMP_Text _rewardTipText;
@@ -56,28 +61,33 @@ public class TitleView : MonoBehaviour
         {
             _howToPlayButton.onClick.AddListener(OnClickHowToPlay);
         }
+
+        if (_rankingButton != null)
+        {
+            _rankingButton.onClick.AddListener(OnClickRanking);
+        }
     }
 
     /// <summary>
-    /// 数字が入る文字を、GameBalance の数字から作って入れる（数字を変えても文字を直さなくてよい）
-    /// ※あそびかたパネルは最初は非表示なので、表示されているこの画面の Awake でまとめて入れる
+    /// Inspector / シーン上で編集した文章をそのまま活かしつつ、含まれる数字だけ GameBalance に合わせて自動更新する
+    /// ※あそびかたパネルは最初は非表示なので、表示されているこの画面の Awake でまとめて反映する
     /// </summary>
     private void SetupBalanceTexts()
     {
         GameBalance balance = GameBalance.Instance;
-        if (_growTipText != null)
+        if (_growTipText != null && !string.IsNullOrEmpty(_growTipText.text))
         {
-            _growTipText.text = $"種をまき、水{balance.WaterHitsToGrow}回か肥料1発で育つ！\n育ったトマトにふれると自動で収穫";
+            _growTipText.text = Regex.Replace(_growTipText.text, @"水\d+回", $"水{balance.WaterHitsToGrow}回");
         }
 
-        if (_rewardTipText != null)
+        if (_rewardTipText != null && !string.IsNullOrEmpty(_rewardTipText.text))
         {
-            _rewardTipText.text = $"害獣（ブタ・コウモリ）をたおすと\n肥料が +{balance.PestRewardFertilizer} もらえる！";
+            _rewardTipText.text = Regex.Replace(_rewardTipText.text, @"(肥料が\s*\+?)\d+", $"${{1}}{balance.PestRewardFertilizer}");
         }
 
-        if (_startButtonLabel != null)
+        if (_startButtonLabel != null && !string.IsNullOrEmpty(_startButtonLabel.text))
         {
-            _startButtonLabel.text = $"ゲームスタート（{balance.MaxLap}周）";
+            _startButtonLabel.text = Regex.Replace(_startButtonLabel.text, @"（\d+周）", $"（{balance.MaxLap}周）");
         }
     }
 
@@ -129,6 +139,30 @@ public class TitleView : MonoBehaviour
         if (_howToPlayView != null)
         {
             _howToPlayView.Open();
+        }
+    }
+
+    /// <summary>
+    /// 「ランキング」が押されたらランキングパネルを開く（最初は通常モードを表示）
+    /// </summary>
+    private void OnClickRanking()
+    {
+        PlayClickSe();
+        if (_rankingView != null)
+        {
+            _rankingView.Open(false, -1);
+        }
+    }
+
+    private void PlayClickSe()
+    {
+        foreach (GameAudioController candidate in FindObjectsByType<GameAudioController>(FindObjectsSortMode.None))
+        {
+            if (candidate != null && candidate.gameObject.scene == gameObject.scene)
+            {
+                candidate.PlayUiClick();
+                return;
+            }
         }
     }
 

@@ -159,6 +159,7 @@ public class ShopAndLapResultView : MonoBehaviour
         GameEvents.OnLapSummaryReady += HandleLapSummaryReady;
         GameEvents.OnMoneyChanged += HandleMoneyChanged;
         GameEvents.OnPlayerHpChanged += HandlePlayerHpChanged;
+        GameEvents.OnAmmoCountChanged += HandleAmmoCountChanged;
     }
 
     private void OnDisable()
@@ -166,6 +167,7 @@ public class ShopAndLapResultView : MonoBehaviour
         GameEvents.OnLapSummaryReady -= HandleLapSummaryReady;
         GameEvents.OnMoneyChanged -= HandleMoneyChanged;
         GameEvents.OnPlayerHpChanged -= HandlePlayerHpChanged;
+        GameEvents.OnAmmoCountChanged -= HandleAmmoCountChanged;
     }
 
     private void Start()
@@ -241,16 +243,16 @@ public class ShopAndLapResultView : MonoBehaviour
             if (!hasDamage)
             {
                 _escapedPestsText.text = hasPlotInfo
-                    ? $"害獣をすべて撃退！（残り使える畑：{remainingPlots} マス）"
+                    ? $"害獣をすべて撃退！（残り畑：{remainingPlots}マス）"
                     : "害獣をすべて撃退！";
             }
             else if (damagedPlots > 0)
             {
-                _escapedPestsText.text = $"逃げられた害獣：{escapedPests} 体 → 畑 {damagedPlots} マスが荒らされた！";
+                _escapedPestsText.text = $"逃した害獣：{escapedPests}体　荒らされた畑：{damagedPlots}マス";
             }
             else
             {
-                _escapedPestsText.text = $"逃げられた害獣：{escapedPests} 体";
+                _escapedPestsText.text = $"逃した害獣：{escapedPests}体";
             }
         }
 
@@ -258,23 +260,23 @@ public class ShopAndLapResultView : MonoBehaviour
         {
             if (!hasDamage)
             {
-                _damagedPlotsText.text = "畑の被害なし！すべての畑がそのまま使えます";
+                _damagedPlotsText.text = "畑の被害なし！";
             }
             else if (damagedPlots > 0)
             {
                 if (hasPlotInfo && remainingPlots <= 0)
                 {
-                    _damagedPlotsText.text = "使える畑が 0 マスに…！次の周へ進むと終了になります";
+                    _damagedPlotsText.text = "使える畑が 0 マス！次の周へ進むと終了";
                 }
                 else
                 {
-                    string remainingText = hasPlotInfo ? $"残り使える畑：{remainingPlots} マス / " : "";
-                    _damagedPlotsText.text = $"※荒らされた畑は二度と植えられません！\n{remainingText}損失目安 約 -{damagedPlots * _lossPerPlot:N0} G";
+                    string remainingText = hasPlotInfo ? $"残り畑：{remainingPlots}マス　" : "";
+                    _damagedPlotsText.text = $"{remainingText}損失目安 -{damagedPlots * _lossPerPlot:N0} G\n※荒らされた畑は二度と植えられません";
                 }
             }
             else
             {
-                _damagedPlotsText.text = "荒らされた畑：0 マス（残りの畑なし）";
+                _damagedPlotsText.text = "荒らされた畑：0マス";
             }
         }
 
@@ -334,20 +336,20 @@ public class ShopAndLapResultView : MonoBehaviour
     }
 
     /// <summary>
-    /// お金を払って指定した弾種のマガジン上限を増やす（増えた分もすぐマガジンへ装填する）
+    /// お金を払って指定した弾種の最大所持数を増やす（増えた分もすぐ補充する）
     /// </summary>
     private void TryBuyMagazineUpgrade(AmmoType ammoType, int addAmount, int price)
     {
         if (_economyManager == null || _ammoController == null) return;
         if (!_economyManager.TrySpendMoney(price)) return;
-        _ammoController.UpgradeMagazine(ammoType, addAmount);
+        _ammoController.UpgradeMaxAmmo(ammoType, addAmount);
         if (_audioController != null)
         {
             _audioController.PlayBuy();
         }
 
         RefreshShop();
-        Debug.Log($"[Shop] {ammoType} のマガジンを +{addAmount} 強化しました（現在上限：{_ammoController.GetMagazineCapacity(ammoType)}）");
+        Debug.Log($"[Shop] {ammoType} の最大所持数を +{addAmount} 拡張しました（現在上限：{_ammoController.GetMaxAmmo(ammoType)}）");
     }
 
     /// <summary>
@@ -374,7 +376,15 @@ public class ShopAndLapResultView : MonoBehaviour
     }
 
     /// <summary>
-    /// 購入ボタンが押されたときの処理
+    /// 弾数が変わったら、満タン判定や所持数表示をすぐ更新する
+    /// </summary>
+    private void HandleAmmoCountChanged(AmmoType type, int currentAmmo, int maxAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
+    {
+        RefreshShop();
+    }
+
+    /// <summary>
+    /// 購入ボタンが押されたときの処理（最大所持数に達しているときは買わない）
     /// </summary>
     private void OnClickBuy(int index)
     {
@@ -386,7 +396,13 @@ public class ShopAndLapResultView : MonoBehaviour
             return;
         }
 
-        // 成功すると EconomyManager が OnMoneyChanged を出すので、表示はそこで更新される
+        // 最大所持数に達している弾は購入不可（お金も減らさない）
+        if (item != null && _ammoController != null && _ammoController.IsFull(item.ammoType))
+        {
+            return;
+        }
+
+        // 成功すると EconomyManager が OnMoneyChanged / OnAmmoRefilled を出すので、表示はそこで更新される
         bool isBought = _economyManager.TryBuyAmmo(item);
         string itemName = item != null ? item.ammoType.ToString() : "(none)";
         Debug.Log(isBought ? $"[Shop] {itemName} を購入しました" : $"[Shop] {itemName} を購入できませんでした（お金不足など）");
@@ -442,9 +458,9 @@ public class ShopAndLapResultView : MonoBehaviour
             _healNameText.text = $"体力回復 +{healAmount}";
         }
 
-        if (_healDescText != null)
+        if (_healDescText != null && string.IsNullOrEmpty(_healDescText.text))
         {
-            _healDescText.text = $"HPを{healAmount}回復して長く稼ぐ！";
+            _healDescText.text = $"HPを{healAmount}回復";
         }
 
         if (_walletText != null)
@@ -465,9 +481,15 @@ public class ShopAndLapResultView : MonoBehaviour
             }
 
             AmmoData item = i < _shopItems.Length ? _shopItems[i] : null;
-            // 売り物があり、ショップで買える設定で、お金が足りているときだけ押せる
-            bool canBuy = item != null && item.canBuyInShop && _walletMoney >= item.shopPrice;
+            bool isFull = item != null && _ammoController != null && _ammoController.IsFull(item.ammoType);
+            // 売り物があり、ショップで買える設定で、満タンではなく、お金が足りているときだけ押せる
+            bool canBuy = item != null && item.canBuyInShop && !isFull && _walletMoney >= item.shopPrice;
             _buyButtons[i].interactable = canBuy;
+
+            if (i < _buyButtonLabels.Length && _buyButtonLabels[i] != null && item != null)
+            {
+                _buyButtonLabels[i].text = isFull ? "満タン" : UiText.Gold(item.shopPrice) + " で買う";
+            }
         }
 
         // 体力回復：HP が減っていて、お金が足りるときだけ押せる
@@ -503,7 +525,7 @@ public class ShopAndLapResultView : MonoBehaviour
     }
 
     /// <summary>
-    /// マガジン強化カード1枚ぶんの名前・説明・ボタンを更新する
+    /// 最大所持数拡張カード1枚ぶんの名前・説明・ボタンを更新する
     /// </summary>
     private void RefreshMagazineUpgradeCard(
         AmmoType ammoType,
@@ -516,19 +538,20 @@ public class ShopAndLapResultView : MonoBehaviour
     {
         if (nameText != null)
         {
-            nameText.text = $"{UiText.AmmoName(ammoType)}マガジン強化 +{addAmount}";
+            nameText.text = $"{UiText.AmmoName(ammoType)} 最大所持数 +{addAmount}";
         }
 
         if (descText != null)
         {
             if (_ammoController != null)
             {
-                int currentCap = _ammoController.GetMagazineCapacity(ammoType);
-                descText.text = $"上限 {currentCap} → {currentCap + addAmount} 発（増えた分もすぐ装填！）";
+                int currentMax = _ammoController.GetMaxAmmo(ammoType);
+                int currentAmmo = _ammoController.GetCurrentAmmo(ammoType);
+                descText.text = $"最大 {currentMax} → {currentMax + addAmount} 発（所持 {currentAmmo}）";
             }
             else
             {
-                descText.text = $"マガジン上限 +{addAmount} 発（増えた分もすぐ装填！）";
+                descText.text = $"最大所持数を +{addAmount} 増やす";
             }
         }
 
@@ -539,7 +562,7 @@ public class ShopAndLapResultView : MonoBehaviour
 
         if (buttonLabel != null)
         {
-            buttonLabel.text = UiText.Gold(price) + " で強化";
+            buttonLabel.text = UiText.Gold(price) + " で拡張";
         }
     }
 }

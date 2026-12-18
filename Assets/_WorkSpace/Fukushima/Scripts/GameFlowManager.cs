@@ -58,6 +58,7 @@ public class GameFlowManager : MonoBehaviour
         _isInShop = false;      // ショップ待ち状態を偽に
         _pendingEscapedPests = 0;// 逃げられた害獣数を0に
         GameModeConfig.IsAllFieldsRuined = false;   // 新しいゲームなので、前回の「畑全滅」の記録を消す
+        GameModeConfig.HasRecordedRanking = false;  // 新しいゲームなので、今回の結果をランキングへ登録できるように戻す
         if (_countdownView == null) _countdownView = FindFirstObjectByType<StartCountdownView>();
         _isCountingDown = false;
         // 現在周回数を通知

@@ -16,4 +16,9 @@ public static class GameModeConfig
     /// ※リザルト画面で、ゲームオーバーの理由を出し分けるために使う。新しいゲームを始めるときに false へ戻す
     /// </summary>
     public static bool IsAllFieldsRuined { get; set; } = false;
+
+    /// <summary>
+    /// 今回のプレイ結果をすでにランキングへ記録したか（二重登録防止。新しいゲーム開始時に false へ戻す）
+    /// </summary>
+    public static bool HasRecordedRanking { get; set; } = false;
 }

@@ -3,8 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// プレイヤーの頭の上に、装備中の弾の残弾ゲージと数字を出すクラス（左下の扇まで目を動かさなくて済むように）
-/// ・種、肥料：マガジンの残りの分だけバーを伸ばし、「5 / 20」（マガジン / 予備）と出す
-/// ・リロード中：進み具合の分だけバーを伸ばし、「リロード中」と出す
+/// ・種、肥料：最大所持数に対する残りの割合でバーを伸ばし、「30 / 50」（残り / 最大）と出す
 /// ・水（無限弾）：バーを満タンにして「∞」と出す
 /// ※Screen Space - Overlay の Canvas の中に置く。ショップ中・ポーズ中・プレイヤーがいないときは隠す
 /// </summary>
@@ -13,9 +12,9 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     [Header("表示する部品")]
     [Tooltip("出し入れするゲージ全体")]
     [SerializeField] private RectTransform _gaugeRoot;
-    [Tooltip("残弾・リロードの区切りゲージ（四角を並べて塗る）")]
+    [Tooltip("残弾の区切りゲージ（四角を並べて塗る）")]
     [SerializeField] private SegmentGaugeView _gauge;
-    [Tooltip("残弾の数字（「5 / 20」「∞」「リロード中」）")]
+    [Tooltip("残弾の数字（「30 / 50」「∞」）")]
     [SerializeField] private TMP_Text _countText;
 
     [Header("追いかける相手")]
@@ -36,41 +35,32 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         new Color(0.161f, 0.659f, 0.949f), // 水 #29A8F2
         new Color(0.424f, 0.769f, 0.231f)  // 肥料 #6CC43B
     };
-    [Tooltip("ゲージの四角の最大数（マガジンが大きいときや、リロード中はこの数で区切る）")]
+    [Tooltip("ゲージの四角の最大数（最大所持数が大きいときはこの数で区切る）")]
     [SerializeField] private int _maxCellCount = 10;
     [Tooltip("無限弾のときの「∞」の文字の大きさ")]
     [SerializeField] private float _infinityFontSize = 34f;
     [Tooltip("残弾の数字の文字の大きさ")]
     [SerializeField] private float _countFontSize = 22f;
 
-    /// <summary>弾種ごとのマガジン残弾（Seed / Water / Fertilizer）</summary>
-    private int[] _magazine = new int[3];
-    /// <summary>弾種ごとの予備弾</summary>
-    private int[] _reserve = new int[3];
+    /// <summary>弾種ごとの残り弾数（Seed / Water / Fertilizer）</summary>
+    private int[] _currentAmmo = new int[3];
+    /// <summary>弾種ごとの最大所持数</summary>
+    private int[] _maxAmmo = new int[3];
     /// <summary>弾種ごとの、無限弾かどうか</summary>
     private bool[] _isInfinite = new bool[3];
-    /// <summary>弾種ごとのマガジンの大きさ（バーの長さの計算に使う。残弾の最大値を覚えておく）</summary>
-    private int[] _magazineSize = new int[3];
     /// <summary>装備中の弾種</summary>
     private AmmoType _selected = AmmoType.Seed;
-    /// <summary>リロード中か</summary>
-    private bool _isReloading = false;
-    /// <summary>リロードの進み具合（0〜1）</summary>
-    private float _reloadProgress = 0f;
     /// <summary>ショップ中か</summary>
     private bool _isInShop = false;
     /// <summary>ポーズ中か</summary>
     private bool _isPaused = false;
     /// <summary>最初の1回は、追いかけずにその場所へ置く</summary>
     private bool _hasPlaced = false;
-    /// <summary>マガジン強化後の上限を正確に読むための参照（空なら自動で探す）</summary>
-    private AmmoController _ammoController;
 
     private void OnEnable()
     {
         GameEvents.OnAmmoSelected += HandleAmmoSelected;
         GameEvents.OnAmmoCountChanged += HandleAmmoCountChanged;
-        GameEvents.OnReloadStateChanged += HandleReloadStateChanged;
         GameEvents.OnLapSummaryReady += HandleLapSummaryReady;
         GameEvents.OnLapChanged += HandleLapChanged;
         GameEvents.OnPauseMenuChanged += HandlePauseMenuChanged;
@@ -80,7 +70,6 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     {
         GameEvents.OnAmmoSelected -= HandleAmmoSelected;
         GameEvents.OnAmmoCountChanged -= HandleAmmoCountChanged;
-        GameEvents.OnReloadStateChanged -= HandleReloadStateChanged;
         GameEvents.OnLapSummaryReady -= HandleLapSummaryReady;
         GameEvents.OnLapChanged -= HandleLapChanged;
         GameEvents.OnPauseMenuChanged -= HandlePauseMenuChanged;
@@ -94,8 +83,6 @@ public class PlayerAmmoGaugeView : MonoBehaviour
 
     /// <summary>
     /// プレイヤーとカメラを探す（まだ持っていないときだけ）
-    /// ※タイトルからゲームへ進むときは、少しのあいだタイトルのカメラも残っている。
-    /// 　それをつかんでしまっても、タイトルが消えるとカメラが空になるので、毎フレーム探し直す
     /// </summary>
     private void FindTargetAndCamera()
     {
@@ -108,15 +95,24 @@ public class PlayerAmmoGaugeView : MonoBehaviour
             }
         }
 
-        if (_worldCamera == null)
+        if (_worldCamera == null || _worldCamera.gameObject.scene != gameObject.scene)
         {
-            _worldCamera = Camera.main;
-            _hasPlaced = false;   // カメラが変わったら、追いかけずにその場所へ置き直す
-        }
+            _worldCamera = null;
+            foreach (Camera cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                if (cam != null && cam.gameObject.scene == gameObject.scene)
+                {
+                    _worldCamera = cam;
+                    break;
+                }
+            }
 
-        if (_ammoController == null)
-        {
-            _ammoController = FindFirstObjectByType<AmmoController>();
+            if (_worldCamera == null)
+            {
+                _worldCamera = Camera.main;
+            }
+
+            _hasPlaced = false;
         }
     }
 
@@ -151,27 +147,15 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     private void HandleAmmoSelected(AmmoType selected)
     {
         _selected = selected;
-        _isReloading = false;
         Refresh();
     }
 
-    private void HandleAmmoCountChanged(AmmoType type, int magazine, int reserve, bool isInfiniteAmmo, bool isInfiniteReserve)
+    private void HandleAmmoCountChanged(AmmoType type, int currentAmmo, int maxAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
     {
         int index = (int)type;
-        _magazine[index] = magazine;
-        _reserve[index] = reserve;
+        _currentAmmo[index] = currentAmmo;
+        _maxAmmo[index] = maxAmmo;
         _isInfinite[index] = isInfiniteAmmo;
-        // マガジンの大きさは AmmoController から最新の強化済み上限を取得する（見つからなければ残弾の最大値を使う）
-        int capacity = _ammoController != null ? _ammoController.GetMagazineCapacity(type) : 0;
-        _magazineSize[index] = capacity > 0 ? capacity : Mathf.Max(_magazineSize[index], magazine);
-        Refresh();
-    }
-
-    private void HandleReloadStateChanged(AmmoType type, bool isReloading, float progress)
-    {
-        if (type != _selected) return;
-        _isReloading = isReloading;
-        _reloadProgress = progress;
         Refresh();
     }
 
@@ -205,17 +189,12 @@ public class PlayerAmmoGaugeView : MonoBehaviour
             ratio = 1f;
             SetText("∞", _infinityFontSize);
         }
-        else if (_isReloading)
-        {
-            ratio = _reloadProgress;
-            SetText("リロード中", _countFontSize);
-        }
         else
         {
-            ratio = _magazineSize[index] > 0 ? (float)_magazine[index] / _magazineSize[index] : 0f;
-            // マガジンが小さいときは 1 発 = 1 つの四角にする（大きいときは最大数にまとめる）
-            cellCount = Mathf.Clamp(_magazineSize[index], 1, _maxCellCount);
-            SetText(_magazine[index] + " / " + _reserve[index], _countFontSize);
+            ratio = _maxAmmo[index] > 0 ? (float)_currentAmmo[index] / _maxAmmo[index] : 0f;
+            // 最大所持数が小さいときは 1 発 = 1 つの四角にする（大きいときは最大数にまとめる）
+            cellCount = Mathf.Clamp(_maxAmmo[index], 1, _maxCellCount);
+            SetText(_currentAmmo[index] + " / " + _maxAmmo[index], _countFontSize);
         }
 
         if (_gauge != null)

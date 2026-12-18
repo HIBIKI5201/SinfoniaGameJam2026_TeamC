@@ -954,6 +954,7 @@ GameObject:
   - component: {fileID: 8730547802540329911}
   - component: {fileID: 6400435515496016340}
   - component: {fileID: 892243049492067867}
+  - component: {fileID: 3521955127897005874}
   m_Layer: 5
   m_Name: NextLapButton
   m_TagString: Untagged
@@ -978,8 +979,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -388}
-  m_SizeDelta: {x: 540, y: 94}
+  m_AnchoredPosition: {x: 0, y: -398}
+  m_SizeDelta: {x: 540, y: 92}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8730547802540329911
 CanvasRenderer:
@@ -1063,6 +1064,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3521955127897005874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708464497892046311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &742807516397362627
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,8 +1520,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 32}
-  m_SizeDelta: {x: 460, y: 210}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: 460, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8895260135461197560
 CanvasRenderer:
@@ -1649,7 +1665,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u80A5\u6599\u30DE\u30AC\u30B8\u30F3\u5F37\u5316 +2"
+  m_text: "\u80A5\u6599 \u6700\u5927\u6240\u6301\u6570 +2"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -1909,8 +1925,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 490, y: 32}
-  m_SizeDelta: {x: 460, y: 210}
+  m_AnchoredPosition: {x: 490, y: 4}
+  m_SizeDelta: {x: 460, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8496895348339385292
 CanvasRenderer:
@@ -1987,8 +2003,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 352}
-  m_SizeDelta: {x: 1440, y: 146}
+  m_AnchoredPosition: {x: 0, y: 314}
+  m_SizeDelta: {x: 1440, y: 212}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2097473211407076870
 CanvasRenderer:
@@ -3306,6 +3322,7 @@ GameObject:
   - component: {fileID: 652474390117845167}
   - component: {fileID: 6794194407271009608}
   - component: {fileID: 960080138734683193}
+  - component: {fileID: 2619219643918404490}
   m_Layer: 5
   m_Name: BuyButton_FertilizerMag
   m_TagString: Untagged
@@ -3415,6 +3432,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2619219643918404490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2264455369044857653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &2271897597607228308
 GameObject:
   m_ObjectHideFlags: 0
@@ -3528,8 +3560,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -367.5, y: -192}
-  m_SizeDelta: {x: 705, y: 204}
+  m_AnchoredPosition: {x: -367.5, y: -217}
+  m_SizeDelta: {x: 705, y: 202}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8312430473488387825
 CanvasRenderer:
@@ -3607,8 +3639,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -490, y: 32}
-  m_SizeDelta: {x: 460, y: 210}
+  m_AnchoredPosition: {x: -490, y: 4}
+  m_SizeDelta: {x: 460, y: 208}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1947604071094507998
 CanvasRenderer:
@@ -3803,7 +3835,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3280464786907732041
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3932,7 +3964,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7787599211952512940}
   - {fileID: 810709558694790120}
   - {fileID: 2663204707984894447}
   - {fileID: 150825491259321010}
@@ -5515,7 +5546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30DE\u30AC\u30B8\u30F3\u4E0A\u9650 +2 \u767A\uFF08\u5897\u3048\u305F\u5206\u3082\u3059\u3050\u88C5\u586B\uFF01\uFF09"
+  m_text: "\u6700\u5927 5 \u2192 7 \u767A\uFF08\u6240\u6301 5\uFF09"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -5864,7 +5895,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HP\u30921\u56DE\u5FA9\u3057\u3066\u9577\u304F\u7A3C\u3050\uFF01"
+  m_text: "HP\u30921\u56DE\u5FA9"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -6297,7 +6328,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "300 G \u3067\u5F37\u5316"
+  m_text: "300 G \u3067\u62E1\u5F35"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 136f40a005dadf145a9fb5aec4f8e18b, type: 2}
@@ -6798,7 +6829,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "600 G \u3067\u5F37\u5316"
+  m_text: "600 G \u3067\u62E1\u5F35"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 136f40a005dadf145a9fb5aec4f8e18b, type: 2}
@@ -7617,6 +7648,7 @@ GameObject:
   - component: {fileID: 2862260787771726917}
   - component: {fileID: 7999514400748615177}
   - component: {fileID: 4161096156597683822}
+  - component: {fileID: 2416757616570479775}
   m_Layer: 5
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -7726,6 +7758,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2416757616570479775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4906223895947184263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &4995787648091827168
 GameObject:
   m_ObjectHideFlags: 0
@@ -8152,6 +8199,7 @@ GameObject:
   - component: {fileID: 2197794571834949096}
   - component: {fileID: 1339369319140601006}
   - component: {fileID: 3847533571619879836}
+  - component: {fileID: 5499633624943450643}
   m_Layer: 5
   m_Name: BuyButton_Seed
   m_TagString: Untagged
@@ -8261,6 +8309,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5499633624943450643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5288556572923977001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &5402187976879071403
 GameObject:
   m_ObjectHideFlags: 0
@@ -8273,6 +8336,7 @@ GameObject:
   - component: {fileID: 5447987890259608575}
   - component: {fileID: 715818453573846372}
   - component: {fileID: 6510282810710722870}
+  - component: {fileID: 154406714498562072}
   m_Layer: 5
   m_Name: TitleButton
   m_TagString: Untagged
@@ -8382,6 +8446,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &154406714498562072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5402187976879071403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &5412597133637243430
 GameObject:
   m_ObjectHideFlags: 0
@@ -8416,8 +8495,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -18}
-  m_SizeDelta: {x: 1060, y: 66}
+  m_AnchoredPosition: {x: 0, y: -34}
+  m_SizeDelta: {x: 1140, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6588799920338094132
 CanvasRenderer:
@@ -8474,12 +8553,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 34
   m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 20
-  m_fontSizeMax: 25
+  m_fontSizeMin: 24
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8487,7 +8566,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 8
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -8584,7 +8663,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7A2E\u306E\u5F3E \xD7100"
+  m_text: "\u7A2E\u306E\u5F3E \xD750"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -9019,6 +9098,7 @@ GameObject:
   - component: {fileID: 6070317694897362274}
   - component: {fileID: 3043449749864066787}
   - component: {fileID: 1455368009952468383}
+  - component: {fileID: 8258234615613741963}
   m_Layer: 5
   m_Name: FinishButton
   m_TagString: Untagged
@@ -9043,7 +9123,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 520, y: -388}
+  m_AnchoredPosition: {x: 520, y: -398}
   m_SizeDelta: {x: 300, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6070317694897362274
@@ -9128,6 +9208,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8258234615613741963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5617545606169879159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &5780458782187894113
 GameObject:
   m_ObjectHideFlags: 0
@@ -9425,8 +9520,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 30, y: 0}
-  m_SizeDelta: {x: 150, y: 96}
+  m_AnchoredPosition: {x: 22, y: 0}
+  m_SizeDelta: {x: 106, y: 146}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2866469397971256273
 CanvasRenderer:
@@ -9743,7 +9838,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7A2E\u30DE\u30AC\u30B8\u30F3\u5F37\u5316 +10"
+  m_text: "\u7A2E \u6700\u5927\u6240\u6301\u6570 +10"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -10339,8 +10434,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 238}
-  m_SizeDelta: {x: 1440, y: 66}
+  m_AnchoredPosition: {x: 0, y: 162}
+  m_SizeDelta: {x: 1440, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1039633141780038449
 CanvasRenderer:
@@ -10418,8 +10513,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 367.5, y: -192}
-  m_SizeDelta: {x: 705, y: 204}
+  m_AnchoredPosition: {x: 367.5, y: -217}
+  m_SizeDelta: {x: 705, y: 202}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8499893169658476054
 CanvasRenderer:
@@ -10493,8 +10588,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 1060, y: 44}
+  m_AnchoredPosition: {x: 0, y: 54}
+  m_SizeDelta: {x: 1140, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3324110413593980306
 CanvasRenderer:
@@ -10551,12 +10646,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 44
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 24
-  m_fontSizeMax: 36
+  m_fontSizeMin: 30
+  m_fontSizeMax: 46
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -10906,8 +11001,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -30, y: 0}
-  m_SizeDelta: {x: 150, y: 96}
+  m_AnchoredPosition: {x: -22, y: 0}
+  m_SizeDelta: {x: 106, y: 146}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &3293753151422719154
 CanvasRenderer:
@@ -11097,143 +11192,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &7191081465560630448
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7787599211952512940}
-  - component: {fileID: 3796442990671603816}
-  - component: {fileID: 7603920211798657094}
-  m_Layer: 5
-  m_Name: TitleText
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &7787599211952512940
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7191081465560630448}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4698034906498421622}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 170}
-  m_SizeDelta: {x: 700, y: 48}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &3796442990671603816
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7191081465560630448}
-  m_CullTransparentMesh: 1
---- !u!114 &7603920211798657094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7191081465560630448}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: "\u8FB2\u5712\u30B7\u30E7\u30C3\u30D7"
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 136f40a005dadf145a9fb5aec4f8e18b, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.8235294, b: 0.3019608, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 38
-  m_fontSizeBase: 38
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &7294785386328622841
 GameObject:
   m_ObjectHideFlags: 0
@@ -11420,7 +11378,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 392, y: 14}
-  m_SizeDelta: {x: 560, y: 50}
+  m_SizeDelta: {x: 360, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6621094593148533987
 CanvasRenderer:
@@ -11660,6 +11618,7 @@ GameObject:
   - component: {fileID: 2484067903771644979}
   - component: {fileID: 218930253553070642}
   - component: {fileID: 3637512633611084679}
+  - component: {fileID: 7645380054136514541}
   m_Layer: 5
   m_Name: BuyButton_Fertilizer
   m_TagString: Untagged
@@ -11769,6 +11728,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7645380054136514541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7616237902726071593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &7642854814336372984
 GameObject:
   m_ObjectHideFlags: 0
@@ -11971,7 +11945,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30DE\u30AC\u30B8\u30F3\u4E0A\u9650 +10 \u767A\uFF08\u5897\u3048\u305F\u5206\u3082\u3059\u3050\u88C5\u586B\uFF01\uFF09"
+  m_text: "\u6700\u5927 50 \u2192 60 \u767A\uFF08\u6240\u6301 50\uFF09"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -12130,6 +12104,7 @@ GameObject:
   - component: {fileID: 1990070563598991330}
   - component: {fileID: 8719686611388872618}
   - component: {fileID: 6544201042222866683}
+  - component: {fileID: 2548730088487215673}
   m_Layer: 5
   m_Name: HealButton
   m_TagString: Untagged
@@ -12239,6 +12214,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2548730088487215673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7899761362502620566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &7936095251859802693
 GameObject:
   m_ObjectHideFlags: 0
@@ -12441,7 +12431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "[1]\u7A2E  [2]\u6C34  [3]\u80A5\u6599  [R]\u30EA\u30ED\u30FC\u30C9"
+  m_text: "[1]\u7A2E  [2]\u6C34  [3]\u80A5\u6599"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 136f40a005dadf145a9fb5aec4f8e18b, type: 2}
@@ -12868,7 +12858,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "1\u767A\u3067\u80B2\u3064\uFF06\u5BB3\u7363\u306B\u5F37\u3044"
+  m_text: "\u4F5C\u7269\u304C1\u767A\u3067\u80B2\u3064"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -13027,6 +13017,7 @@ GameObject:
   - component: {fileID: 608148210346596584}
   - component: {fileID: 7797710500342151568}
   - component: {fileID: 6798962434848501684}
+  - component: {fileID: 4915032440970326499}
   m_Layer: 5
   m_Name: BuyButton_SeedMag
   m_TagString: Untagged
@@ -13136,6 +13127,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4915032440970326499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8732945519223934264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9044a528911fa94b8075fd4a4bc8d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonHoverScale
+  _hoverScale: 1.08
+  _pressScale: 0.96
+  _duration: 0.14
 --- !u!1 &8791612769305693354
 GameObject:
   m_ObjectHideFlags: 0

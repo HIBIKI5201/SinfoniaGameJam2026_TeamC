@@ -86,10 +86,7 @@ public class StartCountdownView : MonoBehaviour
             return;
         }
 
-        if (_audio == null)
-        {
-            _audio = FindFirstObjectByType<GameAudioController>();
-        }
+        EnsureSceneAudio();
 
         if (_routine != null)
         {
@@ -97,6 +94,29 @@ public class StartCountdownView : MonoBehaviour
         }
 
         _routine = StartCoroutine(CountdownRoutine(withNumbers, onGo));
+    }
+
+    /// <summary>
+    /// 自分と同じシーンにある GameAudioController を探す
+    /// ※Attacca のシーン切替では前シーンの GameAudioController が一瞬残るため、
+    /// 　FindFirstObjectByType だと前シーンのものを掴んで無音になるのを防ぐ
+    /// </summary>
+    private void EnsureSceneAudio()
+    {
+        if (_audio != null && _audio.gameObject.scene == gameObject.scene)
+        {
+            return;
+        }
+
+        _audio = null;
+        foreach (GameAudioController candidate in FindObjectsByType<GameAudioController>(FindObjectsSortMode.None))
+        {
+            if (candidate != null && candidate.gameObject.scene == gameObject.scene)
+            {
+                _audio = candidate;
+                return;
+            }
+        }
     }
 
     /// <summary>
@@ -114,6 +134,7 @@ public class StartCountdownView : MonoBehaviour
             for (int number = _countFrom; number >= 1; number--)
             {
                 PopIn(number.ToString(), _numberColor);
+                EnsureSceneAudio();
                 if (_audio != null)
                 {
                     _audio.PlayCountdownTick();
@@ -125,6 +146,7 @@ public class StartCountdownView : MonoBehaviour
 
         // 「スタート！」を出すと同時に、ゲームを動かし始める
         PopIn(_startText, _startColor);
+        EnsureSceneAudio();
         if (_audio != null)
         {
             _audio.PlayStartSe();

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// 3種類の弾（種・水・肥料）の残弾・切り替え・リロードを管理するクラス（FPS のような「マガジン＋予備弾」式）
+/// 3種類の弾（種・水・肥料）の「残り弾数 / 最大所持数」と弾種切替を管理するクラス（リロードなし）
 /// ※配列の並びは AmmoType の順番（0=Seed / 1=Water / 2=Fertilizer）
 /// </summary>
 public class AmmoController : MonoBehaviour, IGameplayPausable
@@ -12,7 +12,7 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     private const int AmmoTypeCount = 3;
 
     [Header("入力")]
-    [Tooltip("プレイヤーの入力（PlayerInputActions）。SwitchAmmo_Next / SwitchAmmo_Scroll / SwitchAmmo_Select / Reload を使う")]
+    [Tooltip("プレイヤーの入力（PlayerInputActions）。SwitchAmmo_Next / SwitchAmmo_Scroll / SwitchAmmo_Select を使う")]
     [SerializeField] private InputActionAsset _inputActions;
 
     [Header("弾データ")]
@@ -26,35 +26,28 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     private InputAction _nextAction;
     private InputAction _scrollAction;
     private InputAction _selectAction;
-    private InputAction _reloadAction;
     /// <summary>弾データを番号で取り出すための配列</summary>
     private AmmoData[] _ammoDatas;
-    /// <summary>弾種ごとのマガジンの大きさ（ショップの強化で増える。弾データ本体は書き換えない）</summary>
-    private int[] _magazineCapacity = new int[AmmoTypeCount];
-    /// <summary>弾種ごとのマガジン残弾</summary>
-    private int[] _magazine = new int[AmmoTypeCount];
-    /// <summary>弾種ごとの予備弾</summary>
-    private int[] _reserve = new int[AmmoTypeCount];
+    /// <summary>弾種ごとの最大所持数（ショップの拡張で増える。弾データ本体は書き換えない）</summary>
+    private int[] _maxAmmo = new int[AmmoTypeCount];
+    /// <summary>弾種ごとの残り弾数</summary>
+    private int[] _currentAmmo = new int[AmmoTypeCount];
     /// <summary>選択中の弾種</summary>
     private AmmoType _selectedAmmo = AmmoType.Seed;
     /// <summary>次の1発を撃てるまでの残り時間（秒）</summary>
     private float _cooldownTimer = 0f;
-    /// <summary>リロード中か</summary>
-    private bool _isReloading = false;
-    /// <summary>リロードを始めてからの時間（秒）</summary>
-    private float _reloadTimer = 0f;
     /// <summary>ポーズ中か</summary>
     private bool _isPaused = false;
 
     /// <summary>選択中の弾種</summary>
     public AmmoType SelectedAmmo => _selectedAmmo;
-    /// <summary>リロード中か</summary>
-    public bool IsReloading => _isReloading;
+    /// <summary>リロードは廃止したため常に false</summary>
+    public bool IsReloading => false;
 
     private void Awake()
     {
         _ammoDatas = new AmmoData[] { _seedData, _waterData, _fertilizerData };
-        // マガジンは満タン、予備は「最初に持っている数」から始める
+        // 最大所持数は弾データの初期値（magazineSize）から始め、残弾は満タンでスタートする
         for (int i = 0; i < AmmoTypeCount; i++)
         {
             AmmoData data = _ammoDatas[i];
@@ -63,9 +56,8 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
                 continue;
             }
 
-            _magazineCapacity[i] = data.magazineSize;
-            _magazine[i] = _magazineCapacity[i];
-            _reserve[i] = data.initialReserveAmmo;
+            _maxAmmo[i] = data.magazineSize;
+            _currentAmmo[i] = _maxAmmo[i];
         }
 
         if (_inputActions != null)
@@ -73,7 +65,6 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
             _nextAction = _inputActions.FindAction("Player/SwitchAmmo_Next");
             _scrollAction = _inputActions.FindAction("Player/SwitchAmmo_Scroll");
             _selectAction = _inputActions.FindAction("Player/SwitchAmmo_Select");
-            _reloadAction = _inputActions.FindAction("Player/Reload");
         }
     }
 
@@ -81,7 +72,6 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     {
         if (_nextAction != null) _nextAction.Enable();
         if (_scrollAction != null) _scrollAction.Enable();
-        if (_reloadAction != null) _reloadAction.Enable();
         if (_selectAction != null)
         {
             _selectAction.performed += HandleSelectPerformed;
@@ -96,7 +86,6 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     {
         if (_nextAction != null) _nextAction.Disable();
         if (_scrollAction != null) _scrollAction.Disable();
-        if (_reloadAction != null) _reloadAction.Disable();
         if (_selectAction != null)
         {
             _selectAction.performed -= HandleSelectPerformed;
@@ -127,20 +116,14 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
         {
             _cooldownTimer -= Time.deltaTime;
         }
-
-        if (_isReloading)
-        {
-            UpdateReload();
-        }
     }
 
     /// <summary>
-    /// 弾種を切り替える（リロード中なら中止する）
+    /// 弾種を切り替える
     /// </summary>
     public void SelectAmmo(AmmoType ammoType)
     {
         if (_isPaused || ammoType == _selectedAmmo) return;
-        CancelReload();
         _selectedAmmo = ammoType;
         GameEvents.RaiseAmmoSelected(_selectedAmmo);
     }
@@ -158,42 +141,24 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     }
 
     /// <summary>
-    /// 選択中の弾をリロードする（マガジン満タン・予備0・無限弾のときは何もしない）
-    /// </summary>
-    public void StartReload()
-    {
-        if (_isPaused || _isReloading) return;
-        int index = (int)_selectedAmmo;
-        AmmoData data = _ammoDatas[index];
-        if (data == null || data.isInfiniteAmmo) return;            // 無限弾はリロード不要
-        if (_magazine[index] >= _magazineCapacity[index]) return;    // もう満タン
-        if (!data.isInfiniteReserve && _reserve[index] <= 0) return; // 予備が無い
-        _isReloading = true;
-        _reloadTimer = 0f;
-        GameEvents.RaiseReloadStateChanged(_selectedAmmo, true, 0f);
-    }
-
-    /// <summary>
     /// 1発撃てるなら弾を1つ減らして true を返す（撃てなければ false）
     /// </summary>
     public bool TryConsumeForShot(out AmmoType ammoType)
     {
         ammoType = _selectedAmmo;
-        if (_isPaused || _isReloading || _cooldownTimer > 0f) return false;
+        if (_isPaused || _cooldownTimer > 0f) return false;
         int index = (int)_selectedAmmo;
         AmmoData data = _ammoDatas[index];
         if (data == null) return false;
         // 無限弾は数を減らさない
         if (!data.isInfiniteAmmo)
         {
-            if (_magazine[index] <= 0)
+            if (_currentAmmo[index] <= 0)
             {
-                // 弾切れなら自動でリロードを始める（予備が無ければ何も起きない）
-                StartReload();
                 return false;
             }
 
-            _magazine[index]--;
+            _currentAmmo[index]--;
             RaiseCount(_selectedAmmo);
         }
 
@@ -202,43 +167,52 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     }
 
     /// <summary>
-    /// 弾種ごとのマガジン残弾を返す（テスト・表示用）
+    /// 弾種ごとの残り弾数を返す
     /// </summary>
-    public int GetMagazine(AmmoType ammoType)
+    public int GetCurrentAmmo(AmmoType ammoType)
     {
-        return _magazine[(int)ammoType];
+        return _currentAmmo[(int)ammoType];
     }
 
     /// <summary>
-    /// 弾種ごとの予備弾を返す（テスト・表示用）
+    /// 弾種ごとの最大所持数を返す
     /// </summary>
-    public int GetReserve(AmmoType ammoType)
+    public int GetMaxAmmo(AmmoType ammoType)
     {
-        return _reserve[(int)ammoType];
+        return _maxAmmo[(int)ammoType];
     }
 
     /// <summary>
-    /// 弾種ごとのマガジンの大きさ（強化後の数）を返す（ゲージの表示用）
+    /// 残り弾数が最大所持数に達しているか（無限弾は常に true）
     /// </summary>
-    public int GetMagazineCapacity(AmmoType ammoType)
+    public bool IsFull(AmmoType ammoType)
     {
-        return _magazineCapacity[(int)ammoType];
+        int index = (int)ammoType;
+        AmmoData data = _ammoDatas != null && index < _ammoDatas.Length ? _ammoDatas[index] : null;
+        if (data == null || data.isInfiniteAmmo) return true;
+        return _currentAmmo[index] >= _maxAmmo[index];
     }
 
     /// <summary>
-    /// マガジンの大きさを addAmount 発ぶん増やし、増えた分をすぐマガジンにも入れる（ショップの強化）
-    /// ※無限弾の弾種や、0 以下の増加量のときは何もしない
+    /// 最大所持数を addAmount 発ぶん増やす（残り弾数は増やさないので、拡張後にショップで補充できる）
     /// </summary>
-    public void UpgradeMagazine(AmmoType ammoType, int addAmount)
+    public void UpgradeMaxAmmo(AmmoType ammoType, int addAmount)
     {
         int index = (int)ammoType;
         AmmoData data = _ammoDatas[index];
         if (data == null || data.isInfiniteAmmo || addAmount <= 0) return;
-        _magazineCapacity[index] += addAmount;
-        _magazine[index] += addAmount;
-        // HUD などへ新しい残弾を知らせる
+        _maxAmmo[index] += addAmount;
         RaiseCount(ammoType);
     }
+
+    /// <summary>互換用（残り弾数を返す）</summary>
+    public int GetMagazine(AmmoType ammoType) => GetCurrentAmmo(ammoType);
+    /// <summary>互換用（最大所持数を返す）</summary>
+    public int GetReserve(AmmoType ammoType) => GetMaxAmmo(ammoType);
+    /// <summary>互換用（最大所持数を返す）</summary>
+    public int GetMagazineCapacity(AmmoType ammoType) => GetMaxAmmo(ammoType);
+    /// <summary>互換用（最大所持数を増やす）</summary>
+    public void UpgradeMagazine(AmmoType ammoType, int addAmount) => UpgradeMaxAmmo(ammoType, addAmount);
 
     public void Pause()
     {
@@ -273,11 +247,6 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
                 CycleAmmo(1);
             }
         }
-
-        if (_reloadAction != null && _reloadAction.WasPressedThisFrame())
-        {
-            StartReload();
-        }
     }
 
     /// <summary>
@@ -301,75 +270,25 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     }
 
     /// <summary>
-    /// リロードを進め、時間がたったら予備弾からマガジンへ弾を移す
-    /// </summary>
-    private void UpdateReload()
-    {
-        int index = (int)_selectedAmmo;
-        AmmoData data = _ammoDatas[index];
-        _reloadTimer += Time.deltaTime;
-        float progress = data.reloadSeconds > 0f ? _reloadTimer / data.reloadSeconds : 1f;
-        if (progress < 1f)
-        {
-            GameEvents.RaiseReloadStateChanged(_selectedAmmo, true, progress);
-            return;
-        }
-
-        // 足りない分だけ予備から移す（予備が少なければ、あるだけ）
-        int need = _magazineCapacity[index] - _magazine[index];
-        int amount = data.isInfiniteReserve ? need : Mathf.Min(need, _reserve[index]);
-        _magazine[index] += amount;
-        if (!data.isInfiniteReserve)
-        {
-            _reserve[index] -= amount;
-        }
-
-        _isReloading = false;
-        GameEvents.RaiseReloadStateChanged(_selectedAmmo, false, 1f);
-        RaiseCount(_selectedAmmo);
-    }
-
-    /// <summary>
-    /// リロードを途中でやめる（弾種を切り替えたとき）
-    /// </summary>
-    private void CancelReload()
-    {
-        if (!_isReloading) return;
-        _isReloading = false;
-        GameEvents.RaiseReloadStateChanged(_selectedAmmo, false, 0f);
-    }
-
-    /// <summary>
-    /// 弾をもらったら（ショップで買った・害獣を倒した）、まずマガジンの空きへ直接入れ、
-    /// あふれた分を予備弾へ入れる（予備は最大数まで）。リロード待ちなしですぐ撃てるようにするため
-    /// ※その弾をリロード中のときは、リロードとぶつからないよう全部予備へ入れる
+    /// 弾をもらったら（ショップ購入・害獣撃破）、最大所持数を超えない範囲で補充する
     /// </summary>
     private void HandleAmmoRefilled(AmmoType ammoType, int amount)
     {
         int index = (int)ammoType;
         AmmoData data = _ammoDatas[index];
-        if (data == null || data.isInfiniteAmmo || data.isInfiniteReserve) return;
-        bool isReloadingThis = _isReloading && ammoType == _selectedAmmo;
-        if (!isReloadingThis)
-        {
-            int space = _magazineCapacity[index] - _magazine[index];
-            int toMagazine = Mathf.Clamp(amount, 0, space);
-            _magazine[index] += toMagazine;
-            amount -= toMagazine;
-        }
-
-        _reserve[index] = Mathf.Min(_reserve[index] + amount, data.maxReserveAmmo);
+        if (data == null || data.isInfiniteAmmo || amount <= 0) return;
+        _currentAmmo[index] = Mathf.Min(_currentAmmo[index] + amount, _maxAmmo[index]);
         RaiseCount(ammoType);
     }
 
     /// <summary>
-    /// 指定した弾種の残弾を HUD などへ知らせる
+    /// 指定した弾種の「残り弾数 / 最大所持数」を HUD などへ知らせる
     /// </summary>
     private void RaiseCount(AmmoType ammoType)
     {
         int index = (int)ammoType;
         AmmoData data = _ammoDatas[index];
         if (data == null) return;
-        GameEvents.RaiseAmmoCountChanged(ammoType, _magazine[index], _reserve[index], data.isInfiniteAmmo, data.isInfiniteReserve);
+        GameEvents.RaiseAmmoCountChanged(ammoType, _currentAmmo[index], _maxAmmo[index], data.isInfiniteAmmo, false);
     }
 }

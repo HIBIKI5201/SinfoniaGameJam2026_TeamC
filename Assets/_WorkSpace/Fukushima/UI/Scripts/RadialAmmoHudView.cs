@@ -76,7 +76,7 @@ public class RadialAmmoHudView : MonoBehaviour
             }
             else
             {
-                _countLabels[i] = FormatCount(data.magazineSize, data.initialReserveAmmo, data.isInfiniteAmmo, data.isInfiniteReserve);
+                _countLabels[i] = FormatCount(data.magazineSize, data.magazineSize, data.isInfiniteAmmo, false);
             }
 
             if (_slotCountTexts[i] != null)
@@ -100,14 +100,12 @@ public class RadialAmmoHudView : MonoBehaviour
     {
         GameEvents.OnAmmoSelected += HandleAmmoSelected;
         GameEvents.OnAmmoCountChanged += HandleAmmoCountChanged;
-        GameEvents.OnReloadStateChanged += HandleReloadStateChanged;
     }
 
     private void OnDisable()
     {
         GameEvents.OnAmmoSelected -= HandleAmmoSelected;
         GameEvents.OnAmmoCountChanged -= HandleAmmoCountChanged;
-        GameEvents.OnReloadStateChanged -= HandleReloadStateChanged;
     }
 
     private void Update()
@@ -164,21 +162,16 @@ public class RadialAmmoHudView : MonoBehaviour
     }
 
     /// <summary>
-    /// FPS 2段式の残弾を文字にする（完全無限 → ∞ / 予備無限 → 10 / ∞ / 通常 → 10 / 30）
+    /// 残弾を文字にする（無限 → ∞ / 通常 → 残り / 最大）
     /// </summary>
-    private string FormatCount(int currentInMag, int reserveAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
+    private string FormatCount(int currentAmmo, int maxAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
     {
         if (isInfiniteAmmo)
         {
             return "∞";
         }
 
-        if (isInfiniteReserve)
-        {
-            return $"{currentInMag} / ∞";
-        }
-
-        return $"{currentInMag} / {reserveAmmo}";
+        return $"{currentAmmo} / {maxAmmo}";
     }
 
     /// <summary>
