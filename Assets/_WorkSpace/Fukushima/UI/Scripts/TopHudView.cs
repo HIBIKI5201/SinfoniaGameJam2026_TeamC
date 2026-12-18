@@ -13,7 +13,7 @@ public class TopHudView : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image _hpBarFill;
 
     [Header("周回")]
-    [Tooltip("周回数（LAP 1 / 4）を表示するテキスト")]
+    [Tooltip("周回数（周回 1 / 6）を表示するテキスト")]
     [SerializeField] private TMP_Text _lapText;
     [Tooltip("周回の進み具合バーの中身（Image Type = Filled）")]
     [SerializeField] private UnityEngine.UI.Image _lapBarFill;
@@ -45,7 +45,7 @@ public class TopHudView : MonoBehaviour
     {
         if (_hpText != null)
         {
-            _hpText.text = $"HP {currentHp} / {maxHp}";
+            _hpText.text = $"体力 {currentHp} / {maxHp}";
         }
 
         if (_hpBarFill != null)
@@ -79,12 +79,12 @@ public class TopHudView : MonoBehaviour
     {
         if (_scoreText != null)
         {
-            _scoreText.text = $"SCORE {totalShipmentScore}";
+            _scoreText.text = "出荷額 " + UiText.Gold(totalShipmentScore);
         }
 
         if (_walletText != null)
         {
-            _walletText.text = $"WALLET ${walletMoney}";
+            _walletText.text = "所持金 " + UiText.Gold(walletMoney);
         }
     }
 }

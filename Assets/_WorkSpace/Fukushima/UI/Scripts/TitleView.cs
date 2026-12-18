@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// タイトル画面（タイトル名・チーム名・操作説明と START / QUIT ボタン）
+/// タイトル画面（ゲームスタート・エンドレス・あそびかた・ゲーム終了のボタン）
 /// ※表示する文字はプレハブ側のテキストに直接書いてある
 /// </summary>
 public class TitleView : MonoBehaviour
@@ -13,6 +13,12 @@ public class TitleView : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button _endlessButton;
     [Tooltip("ゲームを終了するボタン")]
     [SerializeField] private UnityEngine.UI.Button _quitButton;
+    [Tooltip("「あそびかた」パネルを開くボタン")]
+    [SerializeField] private UnityEngine.UI.Button _howToPlayButton;
+
+    [Header("あそびかた")]
+    [Tooltip("操作説明のパネル（HowToPlayView）")]
+    [SerializeField] private HowToPlayView _howToPlayView;
 
     [Header("参照（空なら自動で探す）")]
     [Tooltip("シーン遷移を行う SceneTransitionManager")]
@@ -34,6 +40,11 @@ public class TitleView : MonoBehaviour
         {
             _quitButton.onClick.AddListener(OnClickQuit);
         }
+
+        if (_howToPlayButton != null)
+        {
+            _howToPlayButton.onClick.AddListener(OnClickHowToPlay);
+        }
     }
 
     private void Start()
@@ -45,7 +56,7 @@ public class TitleView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「START」が押されたらゲームシーンへ進む
+    /// 「ゲームスタート」が押されたら、通常モード（6周）でゲームシーンへ進む
     /// </summary>
     private void OnClickStart()
     {
@@ -54,7 +65,7 @@ public class TitleView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「エンドレス」が押されたら、無限周回モードでゲームシーンへ進む
+    /// 「エンドレスモード」が押されたら、無限周回モードでゲームシーンへ進む
     /// </summary>
     private void OnClickEndless()
     {
@@ -77,7 +88,18 @@ public class TitleView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「QUIT」が押されたらゲームを終了する（エディタでは再生を止める）
+    /// 「あそびかた」が押されたら操作説明のパネルを開く
+    /// </summary>
+    private void OnClickHowToPlay()
+    {
+        if (_howToPlayView != null)
+        {
+            _howToPlayView.Open();
+        }
+    }
+
+    /// <summary>
+    /// 「ゲーム終了」が押されたらゲームを終了する（エディタでは再生を止める）
     /// </summary>
     private void OnClickQuit()
     {

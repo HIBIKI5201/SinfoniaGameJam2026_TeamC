@@ -164,18 +164,18 @@ public class RadialAmmoHudView : MonoBehaviour
     }
 
     /// <summary>
-    /// FPS 2段式の残弾を文字にする（完全無限 → INF / 予備無限 → 10 / INF / 通常 → 10 / 30）
+    /// FPS 2段式の残弾を文字にする（完全無限 → ∞ / 予備無限 → 10 / ∞ / 通常 → 10 / 30）
     /// </summary>
     private string FormatCount(int currentInMag, int reserveAmmo, bool isInfiniteAmmo, bool isInfiniteReserve)
     {
         if (isInfiniteAmmo)
         {
-            return "INF";
+            return "∞";
         }
 
         if (isInfiniteReserve)
         {
-            return $"{currentInMag} / INF";
+            return $"{currentInMag} / ∞";
         }
 
         return $"{currentInMag} / {reserveAmmo}";
@@ -188,31 +188,13 @@ public class RadialAmmoHudView : MonoBehaviour
     {
         if (_selectedNameText != null)
         {
-            _selectedNameText.text = GetAmmoName(_selectedIndex);
+            _selectedNameText.text = UiText.AmmoName((AmmoType)_selectedIndex);
         }
 
         if (_selectedCountText != null)
         {
             _selectedCountText.text = _countLabels[_selectedIndex];
         }
-    }
-
-    /// <summary>
-    /// 弾種の番号から、画面に出す英語の名前を返す
-    /// </summary>
-    private string GetAmmoName(int index)
-    {
-        if (index == (int)AmmoType.Seed)
-        {
-            return "SEED";
-        }
-
-        if (index == (int)AmmoType.Water)
-        {
-            return "WATER";
-        }
-
-        return "FERTILIZER";
     }
 
     /// <summary>

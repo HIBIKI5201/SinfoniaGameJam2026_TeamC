@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// プレイヤーの頭の上に、装備中の弾の残弾ゲージと数字を出すクラス（左下の扇まで目を動かさなくて済むように）
 /// ・種、肥料：マガジンの残りの分だけバーを伸ばし、「5 / 20」（マガジン / 予備）と出す
-/// ・リロード中：進み具合の分だけバーを伸ばし、「リロード」と出す
+/// ・リロード中：進み具合の分だけバーを伸ばし、「リロード中」と出す
 /// ・水（無限弾）：バーを満タンにして「∞」と出す
 /// ※Screen Space - Overlay の Canvas の中に置く。ショップ中・ポーズ中・プレイヤーがいないときは隠す
 /// </summary>
@@ -17,7 +17,7 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     [SerializeField] private RectTransform _fillBar;
     [Tooltip("中身のバーの色を変えるための Image")]
     [SerializeField] private UnityEngine.UI.Image _fillImage;
-    [Tooltip("残弾の数字（「5 / 20」「∞」「リロード」）")]
+    [Tooltip("残弾の数字（「5 / 20」「∞」「リロード中」）")]
     [SerializeField] private TMP_Text _countText;
 
     [Header("追いかける相手")]
@@ -187,7 +187,7 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         else if (_isReloading)
         {
             ratio = _reloadProgress;
-            SetText("リロード", _countFontSize);
+            SetText("リロード中", _countFontSize);
         }
         else
         {

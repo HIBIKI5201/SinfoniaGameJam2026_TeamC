@@ -42,7 +42,7 @@ public class HarvestPopupItem : MonoBehaviour
     {
         if (_text != null)
         {
-            _text.text = $"+{rewardAmount} G";
+            _text.text = "+" + UiText.Gold(rewardAmount);
         }
     }
 
