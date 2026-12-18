@@ -2514,8 +2514,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5BB3\u7363\uFF08\u30D6\u30BF\u30FB\u30B3\u30A6\u30E2\u30EA\uFF09\u3092\u305F\u304A\u3059\u3068\n\u80A5\u6599\u304C
-    +1 \u3082\u3089\u3048\u308B\uFF01"
+  m_text: "\u3069\u306E\u5F3E\u3067\u3082\u5F53\u3066\u308C\u3070\u5BB3\u7363\u3092\u305F\u304A\u305B\u308B\uFF01\n\u305F\u304A\u3059\u3068\u80A5\u6599\u304C1\u500B\u3082\u3089\u3048\u308B\uFF01"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -2545,9 +2544,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 20
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5212,7 +5211,6 @@ MonoBehaviour:
   _rankingButton: {fileID: 6199794313185234893}
   _howToPlayView: {fileID: 6340125591091695697}
   _rankingView: {fileID: 2584608796037242546}
-  _autoFormatFromBalance: 0
   _growTipText: {fileID: 1825413397098471102}
   _rewardTipText: {fileID: 5049683295724614500}
   _startButtonLabel: {fileID: 5190941364233091620}
