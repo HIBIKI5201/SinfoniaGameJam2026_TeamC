@@ -46,9 +46,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameAudioController
   _bgmClip: {fileID: 0}
   _playBgmOnStart: 1
+  _clearFanfare: {fileID: 0}
   _harvestSe: {fileID: 0}
   _buySe: {fileID: 0}
   _switchSe: {fileID: 0}
   _reloadSe: {fileID: 0}
   _damageSe: {fileID: 0}
   _uiClickSe: {fileID: 0}
+  _shotSes:
+  - {fileID: 8300000, guid: 21056ba34f6fbeb4bbd1675d9d0c4188, type: 3}
+  - {fileID: 8300000, guid: 05c5633da4ba8c8429bf930957b5b30e, type: 3}
+  - {fileID: 8300000, guid: fb93951755d20dd4ca21f7593dba047a, type: 3}
+  _shotVolume: 0.5
+  _pestKillSe: {fileID: 8300000, guid: 565df9b8a9e80f14797cb3c2f1efbdbb, type: 3}
+  _pestKillSubSe: {fileID: 8300000, guid: 6e9eccfe1b0259f4b9888559c124907b, type: 3}
+  _pestKillSubVolume: 0.7

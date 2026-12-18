@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 1532830877467139322, guid: 843bada9b700c60488963f956f6e10de, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3178574792351925485, guid: 843bada9b700c60488963f956f6e10de, type: 3}
       propertyPath: m_Pivot.x
       value: 0

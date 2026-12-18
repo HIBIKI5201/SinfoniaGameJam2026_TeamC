@@ -8,6 +8,10 @@ public class StageFieldDamageApplier : MonoBehaviour
 {
     [Tooltip("被害を受ける畑（空なら子オブジェクトから自動で集める）")]
     [SerializeField] private FarmPlot[] _farmPlots;
+    [Tooltip("荒らされた畑の上に置く目印（DamagedPlotMarker。空なら置かない）")]
+    [SerializeField] private DamagedPlotMarker _damagedMarkerPrefab;
+    [Tooltip("畑の位置から、目印をどれだけずらして置くか")]
+    [SerializeField] private Vector3 _markerOffset = new Vector3(0f, 0.1f, 0f);
 
     private void Awake()
     {
@@ -46,11 +50,22 @@ public class StageFieldDamageApplier : MonoBehaviour
             // 残っている候補からランダムに1つ選び、選んだものは候補から外す（同じ畑を2回選ばない）
             int randomIndex = Random.Range(0, grownPlots.Count);
             grownPlots[randomIndex].ResetState();
+            SpawnDamagedMarker(grownPlots[randomIndex]);
             grownPlots.RemoveAt(randomIndex);
         }
 
         Debug.Log($"[StageFieldDamageApplier] 逃げた害獣 {escapedPestCount}体 → 畑 {damageCount}マスが被害を受けました");
         return damageCount;
+    }
+
+    /// <summary>
+    /// 荒らされた畑の上に「荒らされた跡」の目印を置く（自分の子として作る）
+    /// </summary>
+    private void SpawnDamagedMarker(FarmPlot plot)
+    {
+        if (_damagedMarkerPrefab == null) return;
+        DamagedPlotMarker marker = Instantiate(_damagedMarkerPrefab, plot.transform.position + _markerOffset, Quaternion.identity, transform);
+        marker.Setup(plot);
     }
 
     /// <summary>

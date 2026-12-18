@@ -70,6 +70,18 @@ public class EconomyManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 所持金から price を払う（体力回復などに使う）。足りなければ何もせず false を返す
+    /// ※累計出荷額（スコア）は減らさない
+    /// </summary>
+    public bool TrySpendMoney(int price)
+    {
+        if (price < 0 || _money < price) return false;
+        _money -= price;
+        GameEvents.RaiseMoneyChanged(_totalShipmentScore, _money);
+        return true;
+    }
+
+    /// <summary>
     /// リトライ時に所持金を0にするメソッド
     /// </summary>
     public void ResetEconomy()

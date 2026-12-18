@@ -12,6 +12,8 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     [SerializeField] private float _lifeTime = 5f;
     [Tooltip("畑・害獣・床に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
     [SerializeField] private GameObject _hitEffectPrefab;
+    [Tooltip("害獣を倒したときに出す「肥料 +1」の文字の色")]
+    [SerializeField] private Color _pestRewardColor = new Color(0.42f, 0.77f, 0.23f);
 
     private Rigidbody2D _rb;
     private SpriteRenderer _spriteRenderer;
@@ -61,11 +63,20 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_hasHit) return;
+        // 育ち切った作物は弾では収穫しないので、すり抜けて奥（上）の害獣に当たれるようにする
+        if (other.TryGetComponent<FarmPlot>(out FarmPlot plot) && plot.PlotState == PlotState.Grown) return;
         // 畑・害獣など、弾が当たる対象なら効果を与えて消える
         if (other.TryGetComponent<IBulletTarget>(out IBulletTarget target))
         {
             _hasHit = true;
+            // 害獣かどうかは、当てる前に調べておく（当てると害獣は消えてしまうため）
+            bool isPest = other.GetComponent<GroundPest>() != null || other.GetComponent<FlyingPest>() != null;
             target.OnHitByBullet(_ammoType);
+            if (isPest)
+            {
+                RewardPestKill();
+            }
+
             SpawnHitEffect();
             Destroy(gameObject);
             return;
@@ -106,6 +117,28 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         _isPaused = false;
         _rb.simulated = true;
         _rb.linearVelocity = _savedVelocity;
+    }
+
+    /// <summary>
+    /// 害獣を倒したごほうびに肥料をもらい、その場所に「肥料 +1」を出す（害獣は1発で倒れる）
+    /// </summary>
+    private void RewardPestKill()
+    {
+        // 先に撃破の音を鳴らす（このあとの「肥料 +1」で購入の音が重ならないようにするため）
+        GameAudioController audio = FindFirstObjectByType<GameAudioController>();
+        if (audio != null)
+        {
+            audio.PlayPestKill();
+        }
+
+        // もらえる肥料の数は GameBalance で決める
+        int rewardAmount = GameBalance.Instance.PestRewardFertilizer;
+        GameEvents.RaiseAmmoRefilled(AmmoType.Fertilizer, rewardAmount);
+        HarvestPopupSpawner popupSpawner = FindFirstObjectByType<HarvestPopupSpawner>();
+        if (popupSpawner != null)
+        {
+            popupSpawner.ShowPopup("肥料 +" + rewardAmount, _pestRewardColor, transform.position);
+        }
     }
 
     /// <summary>

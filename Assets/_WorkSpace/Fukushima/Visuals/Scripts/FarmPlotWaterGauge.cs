@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 畑の土の部分に、「水をあと何回当てれば育つか」を小さなゲージで表示するクラス
-/// 必要な回数（FarmPlot の _waterHitsToGrow）と同じ数だけ四角を横に並べ、当てた分だけ水色に塗る
+/// 必要な回数（GameBalance の水の回数）と同じ数だけ四角を横に並べ、当てた分だけ水色に塗る
 /// ※FarmPlot と同じ GameObject に付ける。種まき済み・芽のときだけ表示する
 /// </summary>
 [RequireComponent(typeof(FarmPlot))]

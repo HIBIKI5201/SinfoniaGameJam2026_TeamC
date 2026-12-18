@@ -10,9 +10,6 @@ public enum PlotState
 
 public class FarmPlot : MonoBehaviour, IBulletTarget
 {
-    [SerializeField, Header("完全に育つまでに水を当てる回数（肥料なら1発で育つ）"), Min(1)]
-    private int _waterHitsToGrow = 4;
-
     public PlotState PlotState => _plotState;
     private PlotState _plotState = PlotState.Empty;
     private int _amount = 500;
@@ -22,8 +19,8 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
 
     /// <summary>種まきしてから、水を当てた回数（ゲージの表示に使う）</summary>
     public int WaterHitCount => _waterHitCount;
-    /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う）</summary>
-    public int WaterHitsToGrow => _waterHitsToGrow;
+    /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う。数字は GameBalance で決める）</summary>
+    public int WaterHitsToGrow => GameBalance.Instance.WaterHitsToGrow;
 
     public void ResetState()
     {
@@ -35,8 +32,9 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// <summary>
     /// 弾ヒット時
     /// 空の畑：種で種まき
-    /// 種・芽の畑：水なら1回分育つ（_waterHitsToGrow 回で完全に育つ）、肥料なら1発で完全に育つ
-    /// 育ち切った畑：どの弾でも収穫
+    /// 種・芽の畑：水なら1回分育つ（GameBalance の水の回数で完全に育つ）、肥料なら1発で完全に育つ
+    /// 育ち切った畑：弾では何も起きない（収穫はプレイヤーが触れたときだけ）
+    /// ※岩が置かれている畑には種をまけない
     /// </summary>
     /// <param name="ammoType">当たった弾のAmmoType</param>
     public void OnHitByBullet(AmmoType ammoType)
@@ -44,7 +42,7 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
         switch (_plotState)
         {
             case PlotState.Empty:
-                if (ammoType == AmmoType.Seed)
+                if (ammoType == AmmoType.Seed && !IsBlockedByRock())
                 {
                     _waterHitCount = 0;
                     _plotState = PlotState.Seeded;
@@ -58,12 +56,9 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
                 }
                 else if (ammoType == AmmoType.Fertilizer)
                 {
-                    _waterHitCount = _waterHitsToGrow;
+                    _waterHitCount = WaterHitsToGrow;
                     _plotState = PlotState.Grown;
                 }
-                break;
-            case PlotState.Grown:
-                Harvest();
                 break;
         }
 
@@ -84,6 +79,25 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     }
 
     /// <summary>
+    /// この畑の上に岩が置かれているか（岩の真ん中が、畑の横幅の中にあれば「置かれている」とする）
+    /// ※岩がある畑の作物はプレイヤーが取りに行けないので、種をまけないようにするために使う
+    /// </summary>
+    private bool IsBlockedByRock()
+    {
+        Bounds plotBounds = GetComponent<Collider2D>().bounds;
+        foreach (RockObstacle rock in FindObjectsByType<RockObstacle>(FindObjectsSortMode.None))
+        {
+            float rockX = rock.transform.position.x;
+            if (rockX >= plotBounds.min.x && rockX <= plotBounds.max.x)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// 収穫する（畑を空に戻して、収穫のイベントを出す）
     /// </summary>
     private void Harvest()
@@ -97,13 +111,13 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// </summary>
     private void AddWater()
     {
-        _waterHitCount = Mathf.Min(_waterHitCount + 1, _waterHitsToGrow);
+        _waterHitCount = Mathf.Min(_waterHitCount + 1, WaterHitsToGrow);
 
-        if (_waterHitCount >= _waterHitsToGrow)
+        if (_waterHitCount >= WaterHitsToGrow)
         {
             _plotState = PlotState.Grown;
         }
-        else if (_waterHitCount * 2 >= _waterHitsToGrow)
+        else if (_waterHitCount * 2 >= WaterHitsToGrow)
         {
             _plotState = PlotState.Sprout;
         }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Esc ポーズ画面（RESUME / TITLE ボタン）
+/// Esc ポーズ画面（「ゲームを再開」「タイトルへ戻る」ボタン）
 /// ※このスクリプトは常に表示されているオブジェクトに付け、出し入れするのは _panelRoot だけにする
 /// </summary>
 public class PauseMenuView : MonoBehaviour
@@ -68,7 +68,7 @@ public class PauseMenuView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「RESUME」が押されたら再開の通知を出す（実際の再開は PauseController が行う）
+    /// 「ゲームを再開」が押されたら再開の通知を出す（実際の再開は PauseController が行う）
     /// </summary>
     private void OnClickResume()
     {
@@ -76,7 +76,7 @@ public class PauseMenuView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「TITLE」が押されたらタイトルへ戻る
+    /// 「タイトルへ戻る」が押されたらタイトルへ戻る
     /// </summary>
     private void OnClickTitle()
     {

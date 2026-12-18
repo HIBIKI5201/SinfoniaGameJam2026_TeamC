@@ -32,6 +32,8 @@ public class ParabolicShooter : MonoBehaviour, IGameplayPausable
     [SerializeField] private Color[] _ammoColors = { new Color(1f, 0.85f, 0.2f), new Color(0.2f, 0.6f, 1f), new Color(0.65f, 0.8f, 0.2f) };
 
     private InputAction _fireAction;
+    /// <summary>撃った音を鳴らす GameAudioController（シーンから自動で探す）</summary>
+    private GameAudioController _audio;
     /// <summary>ポーズ中か</summary>
     private bool _isPaused = false;
 
@@ -81,7 +83,24 @@ public class ParabolicShooter : MonoBehaviour, IGameplayPausable
         Bullet bullet = Instantiate(_bulletPrefab, muzzle.position, Quaternion.identity);
         Vector2 velocity = _gunAim.AimDirection * _launchSpeed;
         bullet.Launch(ammoType, velocity, GetAmmoColor(ammoType), _bulletGravityScale);
+        PlayShotSound(ammoType);
         return true;
+    }
+
+    /// <summary>
+    /// 撃った音を鳴らす（GameAudioController が見つからなければ鳴らさない）
+    /// </summary>
+    private void PlayShotSound(AmmoType ammoType)
+    {
+        if (_audio == null)
+        {
+            _audio = FindFirstObjectByType<GameAudioController>();
+        }
+
+        if (_audio != null)
+        {
+            _audio.PlayShot(ammoType);
+        }
     }
 
     /// <summary>
