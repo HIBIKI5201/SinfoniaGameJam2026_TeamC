@@ -425,7 +425,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5049683295724614500, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_text
-      value: "\u5BB3\u7363\u3092\u305F\u304A\u3059\u3068\u80A5\u6599\u304C1\u500B\u3082\u3089\u3048\u308B\uFF01"
+      value: "\u3069\u306E\u5F3E\u3067\u3082\u5F53\u3066\u308C\u3070\u5BB3\u7363\u3092\u305F\u304A\u305B\u308B\uFF01\n\u305F\u304A\u3059\u3068\u80A5\u6599\u304C1\u500B\u3082\u3089\u3048\u308B\uFF01"
       objectReference: {fileID: 0}
     - target: {fileID: 5049683295724614500, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_fontColor32.rgba
