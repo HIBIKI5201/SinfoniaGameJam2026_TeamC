@@ -500,6 +500,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8148177203765371959, guid: 08e8acd804067964cb899928ce73c191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 420869289515155146}
+    - targetCorrespondingSourceObject: {fileID: 8148177203765371959, guid: 08e8acd804067964cb899928ce73c191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3280670779317962525}
   m_SourcePrefab: {fileID: 100100000, guid: 08e8acd804067964cb899928ce73c191, type: 3}
 --- !u!4 &5394503355310110926 stripped
 Transform:
@@ -536,3 +539,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PestWakeByDistance
   _mover: {fileID: 7098521779710299662}
   _wakeDistance: 13
+--- !u!114 &3280670779317962525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7304952615391593986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1cbd98589227d4dba2b70a633ad4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PestContactDamage
+  _damage: 1

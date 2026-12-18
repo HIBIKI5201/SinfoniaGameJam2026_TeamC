@@ -37,8 +37,8 @@ public class RadialAmmoHudView : MonoBehaviour
     [SerializeField] private TMP_Text _selectedCountText;
     [Tooltip("リロードゲージ全体（リロード中だけ表示する）")]
     [SerializeField] private GameObject _reloadGaugeRoot;
-    [Tooltip("リロードゲージの中身（Image Type = Filled）")]
-    [SerializeField] private UnityEngine.UI.Image _reloadGaugeFill;
+    [Tooltip("リロードの区切りゲージ（進んだ分だけ左から塗る）")]
+    [SerializeField] private SegmentGaugeView _reloadGauge;
 
     [Header("動き")]
     [Tooltip("スロットどうしの角度の間隔（度）")]
@@ -157,9 +157,9 @@ public class RadialAmmoHudView : MonoBehaviour
             _reloadGaugeRoot.SetActive(isReloading);
         }
 
-        if (_reloadGaugeFill != null)
+        if (_reloadGauge != null)
         {
-            _reloadGaugeFill.fillAmount = Mathf.Clamp01(progress);
+            _reloadGauge.SetRatio(progress);
         }
     }
 

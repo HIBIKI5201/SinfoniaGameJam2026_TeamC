@@ -65,6 +65,8 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_hasHit) return;
+        // 育ち切った作物は弾では収穫しないので、すり抜けて奥（上）の害獣に当たれるようにする
+        if (other.TryGetComponent<FarmPlot>(out FarmPlot plot) && plot.PlotState == PlotState.Grown) return;
         // 畑・害獣など、弾が当たる対象なら効果を与えて消える
         if (other.TryGetComponent<IBulletTarget>(out IBulletTarget target))
         {
@@ -124,6 +126,13 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     /// </summary>
     private void RewardPestKill()
     {
+        // 先に撃破の音を鳴らす（このあとの「肥料 +1」で購入の音が重ならないようにするため）
+        GameAudioController audio = FindFirstObjectByType<GameAudioController>();
+        if (audio != null)
+        {
+            audio.PlayPestKill();
+        }
+
         GameEvents.RaiseAmmoRefilled(AmmoType.Fertilizer, _pestRewardFertilizer);
         HarvestPopupSpawner popupSpawner = FindFirstObjectByType<HarvestPopupSpawner>();
         if (popupSpawner != null)

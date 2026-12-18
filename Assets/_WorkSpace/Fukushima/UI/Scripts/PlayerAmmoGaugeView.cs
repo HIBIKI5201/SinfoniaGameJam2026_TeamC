@@ -13,10 +13,8 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     [Header("表示する部品")]
     [Tooltip("出し入れするゲージ全体")]
     [SerializeField] private RectTransform _gaugeRoot;
-    [Tooltip("中身のバー（右端を動かして長さを変える）")]
-    [SerializeField] private RectTransform _fillBar;
-    [Tooltip("中身のバーの色を変えるための Image")]
-    [SerializeField] private UnityEngine.UI.Image _fillImage;
+    [Tooltip("残弾・リロードの区切りゲージ（四角を並べて塗る）")]
+    [SerializeField] private SegmentGaugeView _gauge;
     [Tooltip("残弾の数字（「5 / 20」「∞」「リロード中」）")]
     [SerializeField] private TMP_Text _countText;
 
@@ -38,6 +36,8 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         new Color(0.161f, 0.659f, 0.949f), // 水 #29A8F2
         new Color(0.424f, 0.769f, 0.231f)  // 肥料 #6CC43B
     };
+    [Tooltip("ゲージの四角の最大数（マガジンが大きいときや、リロード中はこの数で区切る）")]
+    [SerializeField] private int _maxCellCount = 10;
     [Tooltip("無限弾のときの「∞」の文字の大きさ")]
     [SerializeField] private float _infinityFontSize = 34f;
     [Tooltip("残弾の数字の文字の大きさ")]
@@ -179,6 +179,7 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     {
         int index = (int)_selected;
         float ratio;
+        int cellCount = _maxCellCount;
         if (_isInfinite[index])
         {
             ratio = 1f;
@@ -192,18 +193,21 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         else
         {
             ratio = _magazineSize[index] > 0 ? (float)_magazine[index] / _magazineSize[index] : 0f;
+            // マガジンが小さいときは 1 発 = 1 つの四角にする（大きいときは最大数にまとめる）
+            cellCount = Mathf.Clamp(_magazineSize[index], 1, _maxCellCount);
             SetText(_magazine[index] + " / " + _reserve[index], _countFontSize);
         }
 
-        if (_fillBar != null)
+        if (_gauge != null)
         {
-            // バーの右端を ratio の位置にする（0 = 空、1 = 満タン）
-            _fillBar.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1f);
-        }
+            _gauge.SetCellCount(cellCount);
+            if (index < _ammoColors.Length)
+            {
+                _gauge.SetFilledColor(_ammoColors[index]);
+            }
 
-        if (_fillImage != null && index < _ammoColors.Length)
-        {
-            _fillImage.color = _ammoColors[index];
+            // 割合の分だけ左から塗る（0 = 空、1 = 満タン）
+            _gauge.SetRatio(ratio);
         }
     }
 

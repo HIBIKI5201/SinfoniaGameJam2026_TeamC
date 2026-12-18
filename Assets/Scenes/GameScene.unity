@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 1532830877467139322, guid: 843bada9b700c60488963f956f6e10de, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3178574792351925485, guid: 843bada9b700c60488963f956f6e10de, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -376,9 +380,69 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 907650348504737574, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1357032614143879499, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
       propertyPath: m_Name
       value: StageRoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417268981865364859, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078787463822962473, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417266399677932426, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2617883422140612276, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2875734567420532857, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949471585751210373, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3540357624251377196, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328298290240052306, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5172787678949530911, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5691380391867004517, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157098728103011049, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6778903327844334750, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7776234634158983842, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8807612167220393459, guid: bdfa7b114073ed74eb736f9ff8284ade, type: 3}
+      propertyPath: _waterHitsToGrow
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

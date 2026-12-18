@@ -36,7 +36,8 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// 弾ヒット時
     /// 空の畑：種で種まき
     /// 種・芽の畑：水なら1回分育つ（_waterHitsToGrow 回で完全に育つ）、肥料なら1発で完全に育つ
-    /// 育ち切った畑：どの弾でも収穫
+    /// 育ち切った畑：弾では何も起きない（収穫はプレイヤーが触れたときだけ）
+    /// ※岩が置かれている畑には種をまけない
     /// </summary>
     /// <param name="ammoType">当たった弾のAmmoType</param>
     public void OnHitByBullet(AmmoType ammoType)
@@ -44,7 +45,7 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
         switch (_plotState)
         {
             case PlotState.Empty:
-                if (ammoType == AmmoType.Seed)
+                if (ammoType == AmmoType.Seed && !IsBlockedByRock())
                 {
                     _waterHitCount = 0;
                     _plotState = PlotState.Seeded;
@@ -62,9 +63,6 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
                     _plotState = PlotState.Grown;
                 }
                 break;
-            case PlotState.Grown:
-                Harvest();
-                break;
         }
 
         GetComponent<SpriteRenderer>().color = GetStateColor(_plotState);
@@ -81,6 +79,25 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
         bool isPlayer = other.TryGetComponent<IPlayerDamageable>(out _) || other.CompareTag("Player");
         if (!isPlayer) return;
         Harvest();
+    }
+
+    /// <summary>
+    /// この畑の上に岩が置かれているか（岩の真ん中が、畑の横幅の中にあれば「置かれている」とする）
+    /// ※岩がある畑の作物はプレイヤーが取りに行けないので、種をまけないようにするために使う
+    /// </summary>
+    private bool IsBlockedByRock()
+    {
+        Bounds plotBounds = GetComponent<Collider2D>().bounds;
+        foreach (RockObstacle rock in FindObjectsByType<RockObstacle>(FindObjectsSortMode.None))
+        {
+            float rockX = rock.transform.position.x;
+            if (rockX >= plotBounds.min.x && rockX <= plotBounds.max.x)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>
