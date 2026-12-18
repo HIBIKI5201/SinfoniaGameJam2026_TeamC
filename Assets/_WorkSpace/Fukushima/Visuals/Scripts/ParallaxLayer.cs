@@ -19,9 +19,9 @@ public class ParallaxLayer : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_camera == null)
+        if (_camera == null || _camera.gameObject.scene != gameObject.scene)
         {
-            _camera = Camera.main;
+            _camera = FindSceneCamera();
         }
 
         if (_camera == null || _tileWidth <= 0f) return;
@@ -31,5 +31,21 @@ public class ParallaxLayer : MonoBehaviour
         // ずれる量を「-半分の幅 〜 +半分の幅」に収める（1枚ぶんずれたら元の位置に戻ったのと同じに見える）
         float loopShift = Mathf.Repeat(shift + _tileWidth * 0.5f, _tileWidth) - _tileWidth * 0.5f;
         transform.position = new Vector3(cameraPos.x - loopShift, cameraPos.y + _offsetY, transform.position.z);
+    }
+
+    /// <summary>
+    /// 自分と同じシーンにあるカメラを探す（シーン切替直後に前のシーンのカメラを掴まないため）
+    /// </summary>
+    private Camera FindSceneCamera()
+    {
+        foreach (Camera cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        {
+            if (cam != null && cam.gameObject.scene == gameObject.scene)
+            {
+                return cam;
+            }
+        }
+
+        return Camera.main;
     }
 }

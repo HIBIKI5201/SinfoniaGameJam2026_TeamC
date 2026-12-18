@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e2d98cbd30399b4c868760ae035b1f5, type: 3}
   m_Name: GameBalance
   m_EditorClassIdentifier: Assembly-CSharp::GameBalance
-  _waterHitsToGrow: 8
+  _waterHitsToGrow: 6
   _pestRewardFertilizer: 1
   _maxLap: 6
   _healAmount: 1
+  _seedMagUpgradeAmount: 10
+  _seedMagUpgradePrice: 300
+  _fertilizerMagUpgradeAmount: 2
+  _fertilizerMagUpgradePrice: 600

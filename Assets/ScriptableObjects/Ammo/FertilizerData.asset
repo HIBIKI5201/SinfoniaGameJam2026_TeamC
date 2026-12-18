@@ -17,7 +17,7 @@ MonoBehaviour:
   themeColor: {r: 0.4056604, g: 0.13875245, b: 0, a: 1}
   isInfiniteAmmo: 0
   isInfiniteReserve: 0
-  magazineSize: 5
+  magazineSize: 10
   maxReserveAmmo: 50
   initialReserveAmmo: 0
   cooldownSeconds: 0.25
@@ -26,4 +26,4 @@ MonoBehaviour:
   baseDamage: 1
   canBuyInShop: 1
   shopPrice: 400
-  shopRefillAmount: 5
+  shopRefillAmount: 7

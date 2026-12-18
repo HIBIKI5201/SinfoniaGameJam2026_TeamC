@@ -22,6 +22,14 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う。数字は GameBalance で決める）</summary>
     public int WaterHitsToGrow => GameBalance.Instance.WaterHitsToGrow;
 
+    /// <summary>害獣に荒らされて、もう種をまけない畑か（一度荒らされたら元に戻らない）</summary>
+    private bool _isRuined = false;
+
+    /// <summary>害獣に荒らされた畑か</summary>
+    public bool IsRuined => _isRuined;
+    /// <summary>種をまける畑か（荒らされておらず、岩も置かれていない）</summary>
+    public bool CanPlantSeed => !_isRuined && !IsBlockedByRock();
+
     public void ResetState()
     {
         _plotState = PlotState.Empty;
@@ -30,8 +38,17 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     }
 
     /// <summary>
+    /// 害獣に荒らされた畑にする（作物は消え、この畑には二度と種をまけない）
+    /// </summary>
+    public void MarkRuined()
+    {
+        _isRuined = true;
+        ResetState();
+    }
+
+    /// <summary>
     /// 弾ヒット時
-    /// 空の畑：種で種まき
+    /// 空の畑：種で種まき（荒らされた畑・岩が置かれた畑にはまけない）
     /// 種・芽の畑：水なら1回分育つ（GameBalance の水の回数で完全に育つ）、肥料なら1発で完全に育つ
     /// 育ち切った畑：弾では何も起きない（収穫はプレイヤーが触れたときだけ）
     /// ※岩が置かれている畑には種をまけない
@@ -42,7 +59,7 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
         switch (_plotState)
         {
             case PlotState.Empty:
-                if (ammoType == AmmoType.Seed && !IsBlockedByRock())
+                if (ammoType == AmmoType.Seed && CanPlantSeed)
                 {
                     _waterHitCount = 0;
                     _plotState = PlotState.Seeded;

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using SymphonyFramework.Exceptions;
 using SymphonyFramework.SonorityModule;
 using UnityEngine;
@@ -15,6 +16,8 @@ public class GameAudioController : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _bgmVolume = 0.7f;
     [Tooltip("シーン開始時に BGM を流すか")]
     [SerializeField] private bool _playBgmOnStart = true;
+    [Tooltip("BGM が 0 から元の音量まで、ゆっくり大きくなる秒数（0 ならいきなり流す）")]
+    [SerializeField] private float _bgmFadeInSeconds = 0.6f;
     [Tooltip("クリアしていたら、BGM の前に1回だけ流すファンファーレ（リザルト画面用。空なら流さない）")]
     [SerializeField] private AudioClip _clearFanfare;
 
@@ -31,6 +34,10 @@ public class GameAudioController : MonoBehaviour
     [SerializeField] private AudioClip _damageSe;
     [Tooltip("UI ボタンを押したときの音（ボタンの OnClick から PlayUiClick を呼ぶ）")]
     [SerializeField] private AudioClip _uiClickSe;
+    [Tooltip("開始カウントダウンの「3・2・1」で、数字が出るたびに鳴らす音")]
+    [SerializeField] private AudioClip _countdownSe;
+    [Tooltip("開始カウントダウンの「スタート！」で鳴らす音")]
+    [SerializeField] private AudioClip _startSe;
 
     [Header("射撃・撃破の音")]
     [Tooltip("弾を撃ったときの音（並び順は Seed / Water / Fertilizer）")]
@@ -97,6 +104,7 @@ public class GameAudioController : MonoBehaviour
         if (_isPlayingBgm && TryGetSource(AudioGroupTypeEnum.BGM, out AudioSource source)
             && source.clip == _bgmClip)
         {
+            source.DOKill();    // 自分が始めたフェードも止める（次のシーンの曲には触らない）
             source.Stop();
         }
     }
@@ -132,11 +140,43 @@ public class GameAudioController : MonoBehaviour
             return;
         }
 
+        // 前の曲のフェード（遷移中の音量ダウンなど）が、この AudioSource に残っていたら止める
+        // ※止めないと、新しい曲の音量を前のフェードが 0 に引っぱって無音になる
+        source.DOKill();
+
         source.clip = _bgmClip;
         source.loop = true;     // BGM は最後まで流れたら最初に戻ってくり返す
-        source.volume = _bgmVolume;
-        source.Play();
+
+        if (_bgmFadeInSeconds > 0f)
+        {
+            // 音量 0 から始めて、ゆっくり元の音量まで上げる（ポーズ中でも進むよう SetUpdate(true)）
+            source.volume = 0f;
+            source.Play();
+            source.DOFade(_bgmVolume, _bgmFadeInSeconds).SetUpdate(true);
+        }
+        else
+        {
+            source.volume = _bgmVolume;
+            source.Play();
+        }
+
         _isPlayingBgm = true;
+    }
+
+    /// <summary>
+    /// カウントダウンの「3・2・1」の音を1回鳴らす（StartCountdownView から呼ぶ）
+    /// </summary>
+    public void PlayCountdownTick()
+    {
+        PlaySe(_countdownSe);
+    }
+
+    /// <summary>
+    /// カウントダウンの「スタート！」の音を鳴らす（StartCountdownView から呼ぶ）
+    /// </summary>
+    public void PlayStartSe()
+    {
+        PlaySe(_startSe);
     }
 
     /// <summary>
@@ -145,6 +185,14 @@ public class GameAudioController : MonoBehaviour
     public void PlayUiClick()
     {
         PlaySe(_uiClickSe);
+    }
+
+    /// <summary>
+    /// ショップで買い物をしたときの音を鳴らす（マガジン強化など、弾の補充や体力の増加が起きない買い物で使う）
+    /// </summary>
+    public void PlayBuy()
+    {
+        PlaySe(_buySe);
     }
 
     /// <summary>
