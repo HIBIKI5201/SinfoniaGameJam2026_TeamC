@@ -10,9 +10,6 @@ public enum PlotState
 
 public class FarmPlot : MonoBehaviour, IBulletTarget
 {
-    [SerializeField, Header("完全に育つまでに水を当てる回数（肥料なら1発で育つ）"), Min(1)]
-    private int _waterHitsToGrow = 4;
-
     public PlotState PlotState => _plotState;
     private PlotState _plotState = PlotState.Empty;
     private int _amount = 500;
@@ -22,8 +19,8 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
 
     /// <summary>種まきしてから、水を当てた回数（ゲージの表示に使う）</summary>
     public int WaterHitCount => _waterHitCount;
-    /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う）</summary>
-    public int WaterHitsToGrow => _waterHitsToGrow;
+    /// <summary>完全に育つまでに水を当てる回数（ゲージの表示に使う。数字は GameBalance で決める）</summary>
+    public int WaterHitsToGrow => GameBalance.Instance.WaterHitsToGrow;
 
     public void ResetState()
     {
@@ -35,7 +32,7 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// <summary>
     /// 弾ヒット時
     /// 空の畑：種で種まき
-    /// 種・芽の畑：水なら1回分育つ（_waterHitsToGrow 回で完全に育つ）、肥料なら1発で完全に育つ
+    /// 種・芽の畑：水なら1回分育つ（GameBalance の水の回数で完全に育つ）、肥料なら1発で完全に育つ
     /// 育ち切った畑：弾では何も起きない（収穫はプレイヤーが触れたときだけ）
     /// ※岩が置かれている畑には種をまけない
     /// </summary>
@@ -59,7 +56,7 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
                 }
                 else if (ammoType == AmmoType.Fertilizer)
                 {
-                    _waterHitCount = _waterHitsToGrow;
+                    _waterHitCount = WaterHitsToGrow;
                     _plotState = PlotState.Grown;
                 }
                 break;
@@ -114,13 +111,13 @@ public class FarmPlot : MonoBehaviour, IBulletTarget
     /// </summary>
     private void AddWater()
     {
-        _waterHitCount = Mathf.Min(_waterHitCount + 1, _waterHitsToGrow);
+        _waterHitCount = Mathf.Min(_waterHitCount + 1, WaterHitsToGrow);
 
-        if (_waterHitCount >= _waterHitsToGrow)
+        if (_waterHitCount >= WaterHitsToGrow)
         {
             _plotState = PlotState.Grown;
         }
-        else if (_waterHitCount * 2 >= _waterHitsToGrow)
+        else if (_waterHitCount * 2 >= WaterHitsToGrow)
         {
             _plotState = PlotState.Sprout;
         }

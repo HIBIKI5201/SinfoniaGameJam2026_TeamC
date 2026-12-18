@@ -86,6 +86,17 @@ public class PlayerAmmoGaugeView : MonoBehaviour
 
     private void Start()
     {
+        FindTargetAndCamera();
+        Refresh();
+    }
+
+    /// <summary>
+    /// プレイヤーとカメラを探す（まだ持っていないときだけ）
+    /// ※タイトルからゲームへ進むときは、少しのあいだタイトルのカメラも残っている。
+    /// 　それをつかんでしまっても、タイトルが消えるとカメラが空になるので、毎フレーム探し直す
+    /// </summary>
+    private void FindTargetAndCamera()
+    {
         if (_target == null)
         {
             PlayerAutoRunner player = FindFirstObjectByType<PlayerAutoRunner>();
@@ -98,13 +109,14 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         if (_worldCamera == null)
         {
             _worldCamera = Camera.main;
+            _hasPlaced = false;   // カメラが変わったら、追いかけずにその場所へ置き直す
         }
-
-        Refresh();
     }
 
     private void LateUpdate()
     {
+        FindTargetAndCamera();
+
         // ショップ中・ポーズ中・プレイヤーがいないときは隠す
         bool isVisible = _target != null && _worldCamera != null && !_isInShop && !_isPaused;
         if (_gaugeRoot.gameObject.activeSelf != isVisible)

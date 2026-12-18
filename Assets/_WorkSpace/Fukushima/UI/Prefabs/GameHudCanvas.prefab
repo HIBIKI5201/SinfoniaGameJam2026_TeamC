@@ -2128,8 +2128,9 @@ MonoBehaviour:
   _lossPerPlot: 500
   _healButton: {fileID: 6544201042222866683}
   _healButtonLabel: {fileID: 1748773754990338437}
+  _healNameText: {fileID: 5577754035608095614}
+  _healDescText: {fileID: 71384274673050022}
   _healPrice: 500
-  _healAmount: 1
   _finishButton: {fileID: 1455368009952468383}
   _shopItems:
   - {fileID: 11400000, guid: cfbb673ee2112f54294d25bc4ecdb886, type: 2}

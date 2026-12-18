@@ -1,13 +1,14 @@
+using TMPro;
 using UnityEngine;
 
 /// <summary>
 /// タイトル画面（ゲームスタート・エンドレス・あそびかた・ゲーム終了のボタン）
-/// ※表示する文字はプレハブ側のテキストに直接書いてある
+/// ※ゲームの数字が入る文字（あそびかたのヒントと、スタートボタン）は、GameBalance から作って入れる
 /// </summary>
 public class TitleView : MonoBehaviour
 {
     [Header("ボタン")]
-    [Tooltip("ゲームを始めるボタン（通常モード・6周）")]
+    [Tooltip("ゲームを始めるボタン（通常モード）")]
     [SerializeField] private UnityEngine.UI.Button _startButton;
     [Tooltip("エンドレス（無限周回）モードで始めるボタン")]
     [SerializeField] private UnityEngine.UI.Button _endlessButton;
@@ -20,12 +21,22 @@ public class TitleView : MonoBehaviour
     [Tooltip("操作説明のパネル（HowToPlayView）")]
     [SerializeField] private HowToPlayView _howToPlayView;
 
+    [Header("数字が入る文字（GameBalance から作って入れる）")]
+    [Tooltip("あそびかたのヒント1（育て方。水の回数が入る）")]
+    [SerializeField] private TMP_Text _growTipText;
+    [Tooltip("あそびかたのヒント2（害獣を倒すともらえる肥料の数が入る）")]
+    [SerializeField] private TMP_Text _rewardTipText;
+    [Tooltip("ゲームスタートボタンの文字（周回数が入る）")]
+    [SerializeField] private TMP_Text _startButtonLabel;
+
     [Header("参照（空なら自動で探す）")]
     [Tooltip("シーン遷移を行う SceneTransitionManager")]
     [SerializeField] private SceneTransitionManager _sceneTransitionManager;
 
     private void Awake()
     {
+        SetupBalanceTexts();
+
         if (_startButton != null)
         {
             _startButton.onClick.AddListener(OnClickStart);
@@ -47,6 +58,29 @@ public class TitleView : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 数字が入る文字を、GameBalance の数字から作って入れる（数字を変えても文字を直さなくてよい）
+    /// ※あそびかたパネルは最初は非表示なので、表示されているこの画面の Awake でまとめて入れる
+    /// </summary>
+    private void SetupBalanceTexts()
+    {
+        GameBalance balance = GameBalance.Instance;
+        if (_growTipText != null)
+        {
+            _growTipText.text = $"種をまき、水{balance.WaterHitsToGrow}回か肥料1発で育つ！\n育ったトマトにふれると自動で収穫";
+        }
+
+        if (_rewardTipText != null)
+        {
+            _rewardTipText.text = $"害獣（ブタ・コウモリ）をたおすと\n肥料が +{balance.PestRewardFertilizer} もらえる！";
+        }
+
+        if (_startButtonLabel != null)
+        {
+            _startButtonLabel.text = $"ゲームスタート（{balance.MaxLap}周）";
+        }
+    }
+
     private void Start()
     {
         if (_sceneTransitionManager == null)
@@ -56,7 +90,7 @@ public class TitleView : MonoBehaviour
     }
 
     /// <summary>
-    /// 「ゲームスタート」が押されたら、通常モード（6周）でゲームシーンへ進む
+    /// 「ゲームスタート」が押されたら、通常モードでゲームシーンへ進む
     /// </summary>
     private void OnClickStart()
     {

@@ -12,8 +12,6 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     [SerializeField] private float _lifeTime = 5f;
     [Tooltip("畑・害獣・床に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
     [SerializeField] private GameObject _hitEffectPrefab;
-    [Tooltip("害獣を倒したときにもらえる肥料の弾の数")]
-    [SerializeField] private int _pestRewardFertilizer = 1;
     [Tooltip("害獣を倒したときに出す「肥料 +1」の文字の色")]
     [SerializeField] private Color _pestRewardColor = new Color(0.42f, 0.77f, 0.23f);
 
@@ -133,11 +131,13 @@ public class Bullet : MonoBehaviour, IGameplayPausable
             audio.PlayPestKill();
         }
 
-        GameEvents.RaiseAmmoRefilled(AmmoType.Fertilizer, _pestRewardFertilizer);
+        // もらえる肥料の数は GameBalance で決める
+        int rewardAmount = GameBalance.Instance.PestRewardFertilizer;
+        GameEvents.RaiseAmmoRefilled(AmmoType.Fertilizer, rewardAmount);
         HarvestPopupSpawner popupSpawner = FindFirstObjectByType<HarvestPopupSpawner>();
         if (popupSpawner != null)
         {
-            popupSpawner.ShowPopup("肥料 +" + _pestRewardFertilizer, _pestRewardColor, transform.position);
+            popupSpawner.ShowPopup("肥料 +" + rewardAmount, _pestRewardColor, transform.position);
         }
     }
 

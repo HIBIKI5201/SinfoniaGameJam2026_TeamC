@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class GameFlowManager : MonoBehaviour
 {
-    [Tooltip("最大周回数（通常モード。エンドレスモードでは使わない）")]
-    [SerializeField] private int _maxLap = GameModeConfig.DefaultMaxLap;
     [Header("参照")]
     [SerializeField] private EconomyManager _economyManager;
     [SerializeField] private SceneTransitionManager _sceneTransitionManager;
@@ -62,7 +60,7 @@ public class GameFlowManager : MonoBehaviour
     /// </summary>
     private int GetNotifyMaxLap()
     {
-        return GameModeConfig.IsEndlessMode ? 0 : _maxLap;
+        return GameModeConfig.IsEndlessMode ? 0 : GameBalance.Instance.MaxLap;
     }
 
     /// <summary>
@@ -77,13 +75,13 @@ public class GameFlowManager : MonoBehaviour
         _pendingEscapedPests = escapedPests;        // 次の周へ進むときに畑を減らすため覚えておく
 
         // エンドレスモードでは最大周回数で終わらず、ずっとショップへ進む
-        if (!GameModeConfig.IsEndlessMode && _currentLap >= _maxLap)
+        if (!GameModeConfig.IsEndlessMode && _currentLap >= GameBalance.Instance.MaxLap)
         {
             _isGameFinished = true;                                                         // ゴールフラグを立てる
             // スコア保存
             int score = _economyManager != null ? _economyManager.TotalShipmentScore : 0;   // スコアを EconomyManager から読み取る
             GameResultData.SetResult(score, true, _currentLap);                             // リザルトデータを保存する
-            Debug.Log($"{_maxLap}周完走 クリア");
+            Debug.Log($"{GameBalance.Instance.MaxLap}周完走 クリア");
             // リザルトシーンへ遷移
             if (_sceneTransitionManager != null) _sceneTransitionManager.GoToResult();
         }   // 最大周回数に達した場合

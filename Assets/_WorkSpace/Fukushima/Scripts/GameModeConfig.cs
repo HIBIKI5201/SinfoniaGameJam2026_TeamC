@@ -5,8 +5,8 @@
 /// </summary>
 public static class GameModeConfig
 {
-    /// <summary>通常モードの周回数</summary>
-    public const int DefaultMaxLap = 6;
+    /// <summary>通常モードの周回数（数字は GameBalance で決める。リザルト画面の表示などに使う）</summary>
+    public static int DefaultMaxLap => GameBalance.Instance.MaxLap;
 
     /// <summary>エンドレス（無限周回）モードか</summary>
     public static bool IsEndlessMode { get; set; } = false;

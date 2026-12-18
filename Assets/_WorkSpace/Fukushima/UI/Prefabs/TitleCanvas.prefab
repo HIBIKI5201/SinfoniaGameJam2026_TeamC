@@ -4482,7 +4482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7A2E\u3092\u307E\u304D\u3001\u6C344\u56DE\u304B\u80A5\u65991\u767A\u3067\u80B2\u3064\uFF01\n\u80B2\u3063\u305F\u30C8\u30DE\u30C8\u306B\u3075\u308C\u308B\u3068\u81EA\u52D5\u3067\u53CE\u7A6B"
+  m_text: "\u7A2E\u3092\u307E\u304D\u3001\u6C348\u56DE\u304B\u80A5\u65991\u767A\u3067\u80B2\u3064\uFF01\n\u80B2\u3063\u305F\u30C8\u30DE\u30C8\u306B\u3075\u308C\u308B\u3068\u81EA\u52D5\u3067\u53CE\u7A6B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -5007,6 +5007,9 @@ MonoBehaviour:
   _quitButton: {fileID: 5844903769912566634}
   _howToPlayButton: {fileID: 1843994262723207635}
   _howToPlayView: {fileID: 6340125591091695697}
+  _growTipText: {fileID: 1825413397098471102}
+  _rewardTipText: {fileID: 5049683295724614500}
+  _startButtonLabel: {fileID: 5190941364233091620}
   _sceneTransitionManager: {fileID: 0}
 --- !u!1 &6785869623006107012
 GameObject:

@@ -44,10 +44,12 @@ public class ShopAndLapResultView : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button _healButton;
     [Tooltip("体力回復ボタンの文字")]
     [SerializeField] private TMP_Text _healButtonLabel;
+    [Tooltip("体力回復カードの名前の文字（「体力回復 +1」。数字は GameBalance から作る）")]
+    [SerializeField] private TMP_Text _healNameText;
+    [Tooltip("体力回復カードの説明の文字（「HPを1回復して長く稼ぐ！」。数字は GameBalance から作る）")]
+    [SerializeField] private TMP_Text _healDescText;
     [Tooltip("体力回復の値段")]
     [SerializeField] private int _healPrice = 500;
-    [Tooltip("1回で回復する量")]
-    [SerializeField] private int _healAmount = 1;
 
     [Header("エンドレスモード")]
     [Tooltip("ここで終了してリザルトへ進むボタン（エンドレスモードのときだけ出す）")]
@@ -236,7 +238,7 @@ public class ShopAndLapResultView : MonoBehaviour
         if (_economyManager == null || _playerHealth == null) return;
         if (_playerHealth.CurrentHp >= _playerHealth.MaxHp) return;   // 満タンなら買わない（お金も減らさない）
         if (!_economyManager.TrySpendMoney(_healPrice)) return;       // お金が足りない
-        _playerHealth.Heal(_healAmount);
+        _playerHealth.Heal(GameBalance.Instance.HealAmount);   // 回復する量は GameBalance で決める
     }
 
     /// <summary>
@@ -324,6 +326,18 @@ public class ShopAndLapResultView : MonoBehaviour
     /// </summary>
     private void RefreshShop()
     {
+        // 体力回復カードの文字（回復量は GameBalance から作る）
+        int healAmount = GameBalance.Instance.HealAmount;
+        if (_healNameText != null)
+        {
+            _healNameText.text = $"体力回復 +{healAmount}";
+        }
+
+        if (_healDescText != null)
+        {
+            _healDescText.text = $"HPを{healAmount}回復して長く稼ぐ！";
+        }
+
         if (_walletText != null)
         {
             _walletText.text = "所持金 " + UiText.Gold(_walletMoney);
