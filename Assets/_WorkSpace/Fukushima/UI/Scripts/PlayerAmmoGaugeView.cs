@@ -63,6 +63,8 @@ public class PlayerAmmoGaugeView : MonoBehaviour
     private bool _isPaused = false;
     /// <summary>最初の1回は、追いかけずにその場所へ置く</summary>
     private bool _hasPlaced = false;
+    /// <summary>マガジン強化後の上限を正確に読むための参照（空なら自動で探す）</summary>
+    private AmmoController _ammoController;
 
     private void OnEnable()
     {
@@ -111,6 +113,11 @@ public class PlayerAmmoGaugeView : MonoBehaviour
             _worldCamera = Camera.main;
             _hasPlaced = false;   // カメラが変わったら、追いかけずにその場所へ置き直す
         }
+
+        if (_ammoController == null)
+        {
+            _ammoController = FindFirstObjectByType<AmmoController>();
+        }
     }
 
     private void LateUpdate()
@@ -154,8 +161,9 @@ public class PlayerAmmoGaugeView : MonoBehaviour
         _magazine[index] = magazine;
         _reserve[index] = reserve;
         _isInfinite[index] = isInfiniteAmmo;
-        // マガジンの大きさは、これまでで一番多かった残弾の数として覚える（最初は満タンで届くため）
-        _magazineSize[index] = Mathf.Max(_magazineSize[index], magazine);
+        // マガジンの大きさは AmmoController から最新の強化済み上限を取得する（見つからなければ残弾の最大値を使う）
+        int capacity = _ammoController != null ? _ammoController.GetMagazineCapacity(type) : 0;
+        _magazineSize[index] = capacity > 0 ? capacity : Mathf.Max(_magazineSize[index], magazine);
         Refresh();
     }
 

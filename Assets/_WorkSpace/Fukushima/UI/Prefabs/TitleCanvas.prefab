@@ -1613,7 +1613,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5468\u56DE\u306E\u3042\u3044\u3060\u306E\u30B7\u30E7\u30C3\u30D7\u3067\u3001\u5F3E\u3084\n\u4F53\u529B\u56DE\u5FA9\u3092\u8CB7\u3063\u3066\u9AD8\u5F97\u70B9\u3092\u3081\u3056\u305D\u3046\uFF01"
+  m_text: "\u30B7\u30E7\u30C3\u30D7\u3067\u5F3E\u88DC\u5145\u30FB\u30DE\u30AC\u30B8\u30F3\u5F37\u5316\u30FB\n\u4F53\u529B\u56DE\u5FA9\u3092\u8CB7\u3063\u3066\u9AD8\u5F97\u70B9\u3092\u3081\u3056\u305D\u3046\uFF01"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -1640,12 +1640,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 27
-  m_fontSizeBase: 27
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 20
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -4345,7 +4345,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5BB3\u7363\u3092\u306B\u304C\u3059\u3068\u3001\u5468\u56DE\u306E\u7D42\u308F\u308A\u306B\n\u80B2\u3063\u305F\u7551\u304C\u8352\u3089\u3055\u308C\u3066\u3057\u307E\u3046\uFF01"
+  m_text: "\u5BB3\u7363\u3092\u306B\u304C\u3059\u3068\u7551\u304C\u8352\u3089\u3055\u308C\u3001\n\u305D\u306E\u5834\u6240\u306B\u306F\u4E8C\u5EA6\u3068\u7A2E\u3092\u690D\u3048\u3089\u308C\u306A\u3044\uFF01\n\u690D\u3048\u3089\u308C\u308B\u7551\u304C0\u304B\u4F53\u529B0\u3067\u30B2\u30FC\u30E0\u7D42\u4E86\uFF01"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
   m_sharedMaterial: {fileID: 7128823805533102730, guid: acc2b5b4a204fd545a793c1c147595bf, type: 2}
@@ -4372,12 +4372,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 27
-  m_fontSizeBase: 27
+  m_fontSize: 23
+  m_fontSizeBase: 23
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 24
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512

@@ -198,6 +198,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &985945186
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7205804221544439955, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_Name
+      value: TitleRunnerShowcase
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445096007371565223, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1373ab56886c1234eb3e19caa6d70bbc, type: 3}
 --- !u!1001 &1085892785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -206,6 +263,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 150260784380157857, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 426998376427971887, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_text
+      value: "\u5E83\u5927\u306A\u8FB2\u5712\u3092\u99C6\u3051\u629C\u3051\u3066\u91CE\u83DC\u3092\u80B2\u3066\u307E\u304F\u308C\uFF01"
+      objectReference: {fileID: 0}
+    - target: {fileID: 426998376427971887, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 665898675581651855, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4279114286
+      objectReference: {fileID: 0}
+    - target: {fileID: 665898675581651855, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 1816041620776422647, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: _sceneTransitionManager
       value: 
@@ -234,6 +311,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 2452170201637094017, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 2697066734369917160, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -253,6 +334,14 @@ PrefabInstance:
     - target: {fileID: 2697066734369917160, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2931527887656358902, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5190941364233091620, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 5294193733710146336, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
@@ -345,6 +434,14 @@ PrefabInstance:
     - target: {fileID: 7197729812005336270, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241458058957936376, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4283290367
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241458058957936376, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 7304216567066016891, guid: ee1cc2839bc1fbb498c854b530db45af, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -882,6 +979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a424a14b08b61bd41b3a26638b124786, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionManager
+  _fadeSeconds: 0.35
 --- !u!4 &1975005928
 Transform:
   m_ObjectHideFlags: 0
@@ -908,3 +1006,4 @@ SceneRoots:
   - {fileID: 1975005928}
   - {fileID: 1085892785}
   - {fileID: 1564137714}
+  - {fileID: 985945186}

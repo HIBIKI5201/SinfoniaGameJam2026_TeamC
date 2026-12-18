@@ -51,6 +51,24 @@ public class ShopAndLapResultView : MonoBehaviour
     [Tooltip("体力回復の値段")]
     [SerializeField] private int _healPrice = 500;
 
+    [Header("マガジン強化")]
+    [Tooltip("種マガジン強化を買うボタン")]
+    [SerializeField] private UnityEngine.UI.Button _seedMagButton;
+    [Tooltip("種マガジン強化ボタンの文字")]
+    [SerializeField] private TMP_Text _seedMagButtonLabel;
+    [Tooltip("種マガジン強化カードの名前の文字")]
+    [SerializeField] private TMP_Text _seedMagNameText;
+    [Tooltip("種マガジン強化カードの説明の文字")]
+    [SerializeField] private TMP_Text _seedMagDescText;
+    [Tooltip("肥料マガジン強化を買うボタン")]
+    [SerializeField] private UnityEngine.UI.Button _fertilizerMagButton;
+    [Tooltip("肥料マガジン強化ボタンの文字")]
+    [SerializeField] private TMP_Text _fertilizerMagButtonLabel;
+    [Tooltip("肥料マガジン強化カードの名前の文字")]
+    [SerializeField] private TMP_Text _fertilizerMagNameText;
+    [Tooltip("肥料マガジン強化カードの説明の文字")]
+    [SerializeField] private TMP_Text _fertilizerMagDescText;
+
     [Header("エンドレスモード")]
     [Tooltip("ここで終了してリザルトへ進むボタン（エンドレスモードのときだけ出す）")]
     [SerializeField] private UnityEngine.UI.Button _finishButton;
@@ -74,6 +92,12 @@ public class ShopAndLapResultView : MonoBehaviour
     [SerializeField] private PlayerHealth _playerHealth;
     [Tooltip("エンドレスを終わらせる GameFlowManager")]
     [SerializeField] private GameFlowManager _gameFlowManager;
+    [Tooltip("マガジン強化を行う AmmoController")]
+    [SerializeField] private AmmoController _ammoController;
+    [Tooltip("残り使える畑の数を調べる StageFieldDamageApplier")]
+    [SerializeField] private StageFieldDamageApplier _fieldDamageApplier;
+    [Tooltip("購入音を鳴らす GameAudioController")]
+    [SerializeField] private GameAudioController _audioController;
 
     /// <summary>今の所持金（購入ボタンを押せるかの判定に使う）</summary>
     private int _walletMoney = 0;
@@ -105,6 +129,16 @@ public class ShopAndLapResultView : MonoBehaviour
         if (_healButton != null)
         {
             _healButton.onClick.AddListener(OnClickHeal);
+        }
+
+        if (_seedMagButton != null)
+        {
+            _seedMagButton.onClick.AddListener(OnClickSeedMagUpgrade);
+        }
+
+        if (_fertilizerMagButton != null)
+        {
+            _fertilizerMagButton.onClick.AddListener(OnClickFertilizerMagUpgrade);
         }
 
         if (_finishButton != null)
@@ -151,6 +185,21 @@ public class ShopAndLapResultView : MonoBehaviour
         {
             _gameFlowManager = FindFirstObjectByType<GameFlowManager>();
         }
+
+        if (_ammoController == null)
+        {
+            _ammoController = FindFirstObjectByType<AmmoController>();
+        }
+
+        if (_fieldDamageApplier == null)
+        {
+            _fieldDamageApplier = FindFirstObjectByType<StageFieldDamageApplier>();
+        }
+
+        if (_audioController == null)
+        {
+            _audioController = FindFirstObjectByType<GameAudioController>();
+        }
     }
 
     /// <summary>
@@ -178,29 +227,54 @@ public class ShopAndLapResultView : MonoBehaviour
     }
 
     /// <summary>
-    /// 被害レポートを出す（被害なしは緑で褒め、被害ありは赤で損失をはっきり見せる）
+    /// 被害レポートを出す（被害なしは緑で褒め、被害ありは赤で損失と「二度と植えられない」警告をはっきり見せる）
     /// </summary>
     private void ShowDamageReport(int escapedPests, int damagedPlots)
     {
         bool hasDamage = escapedPests > 0;
+        // まだ荒らし処理を走らせる前の表示なので、この周で荒らされる予定の分を引いて「残り使える畑」を計算する
+        bool hasPlotInfo = _fieldDamageApplier != null;
+        int remainingPlots = hasPlotInfo ? Mathf.Max(0, _fieldDamageApplier.CountAvailablePlots() - damagedPlots) : 0;
+
         if (_escapedPestsText != null)
         {
-            _escapedPestsText.text = hasDamage ? $"逃げられた害獣：{escapedPests} 体" : "害獣をすべて撃退！";
+            if (!hasDamage)
+            {
+                _escapedPestsText.text = hasPlotInfo
+                    ? $"害獣をすべて撃退！（残り使える畑：{remainingPlots} マス）"
+                    : "害獣をすべて撃退！";
+            }
+            else if (damagedPlots > 0)
+            {
+                _escapedPestsText.text = $"逃げられた害獣：{escapedPests} 体 → 畑 {damagedPlots} マスが荒らされた！";
+            }
+            else
+            {
+                _escapedPestsText.text = $"逃げられた害獣：{escapedPests} 体";
+            }
         }
 
         if (_damagedPlotsText != null)
         {
             if (!hasDamage)
             {
-                _damagedPlotsText.text = "畑の被害なし！";
+                _damagedPlotsText.text = "畑の被害なし！すべての畑がそのまま使えます";
             }
             else if (damagedPlots > 0)
             {
-                _damagedPlotsText.text = $"荒らされた畑：{damagedPlots} マス（約 -{damagedPlots * _lossPerPlot:N0} G 相当の損失！）";
+                if (hasPlotInfo && remainingPlots <= 0)
+                {
+                    _damagedPlotsText.text = "使える畑が 0 マスに…！次の周へ進むと終了になります";
+                }
+                else
+                {
+                    string remainingText = hasPlotInfo ? $"残り使える畑：{remainingPlots} マス / " : "";
+                    _damagedPlotsText.text = $"※荒らされた畑は二度と植えられません！\n{remainingText}損失目安 約 -{damagedPlots * _lossPerPlot:N0} G";
+                }
             }
             else
             {
-                _damagedPlotsText.text = "荒らされた畑：0 マス（育った畑がなかった）";
+                _damagedPlotsText.text = "荒らされた畑：0 マス（残りの畑なし）";
             }
         }
 
@@ -239,6 +313,41 @@ public class ShopAndLapResultView : MonoBehaviour
         if (_playerHealth.CurrentHp >= _playerHealth.MaxHp) return;   // 満タンなら買わない（お金も減らさない）
         if (!_economyManager.TrySpendMoney(_healPrice)) return;       // お金が足りない
         _playerHealth.Heal(GameBalance.Instance.HealAmount);   // 回復する量は GameBalance で決める
+    }
+
+    /// <summary>
+    /// 種マガジン強化ボタンが押されたときの処理
+    /// </summary>
+    private void OnClickSeedMagUpgrade()
+    {
+        GameBalance balance = GameBalance.Instance;
+        TryBuyMagazineUpgrade(AmmoType.Seed, balance.SeedMagUpgradeAmount, balance.SeedMagUpgradePrice);
+    }
+
+    /// <summary>
+    /// 肥料マガジン強化ボタンが押されたときの処理
+    /// </summary>
+    private void OnClickFertilizerMagUpgrade()
+    {
+        GameBalance balance = GameBalance.Instance;
+        TryBuyMagazineUpgrade(AmmoType.Fertilizer, balance.FertilizerMagUpgradeAmount, balance.FertilizerMagUpgradePrice);
+    }
+
+    /// <summary>
+    /// お金を払って指定した弾種のマガジン上限を増やす（増えた分もすぐマガジンへ装填する）
+    /// </summary>
+    private void TryBuyMagazineUpgrade(AmmoType ammoType, int addAmount, int price)
+    {
+        if (_economyManager == null || _ammoController == null) return;
+        if (!_economyManager.TrySpendMoney(price)) return;
+        _ammoController.UpgradeMagazine(ammoType, addAmount);
+        if (_audioController != null)
+        {
+            _audioController.PlayBuy();
+        }
+
+        RefreshShop();
+        Debug.Log($"[Shop] {ammoType} のマガジンを +{addAmount} 強化しました（現在上限：{_ammoController.GetMagazineCapacity(ammoType)}）");
     }
 
     /// <summary>
@@ -371,6 +480,66 @@ public class ShopAndLapResultView : MonoBehaviour
         if (_healButtonLabel != null)
         {
             _healButtonLabel.text = isFullHp ? "HP満タン" : UiText.Gold(_healPrice) + " で買う";
+        }
+
+        // マガジン強化（種・肥料）：GameBalance の値から文字と押せるかを更新する
+        GameBalance balance = GameBalance.Instance;
+        RefreshMagazineUpgradeCard(
+            AmmoType.Seed,
+            balance.SeedMagUpgradeAmount,
+            balance.SeedMagUpgradePrice,
+            _seedMagNameText,
+            _seedMagDescText,
+            _seedMagButton,
+            _seedMagButtonLabel);
+        RefreshMagazineUpgradeCard(
+            AmmoType.Fertilizer,
+            balance.FertilizerMagUpgradeAmount,
+            balance.FertilizerMagUpgradePrice,
+            _fertilizerMagNameText,
+            _fertilizerMagDescText,
+            _fertilizerMagButton,
+            _fertilizerMagButtonLabel);
+    }
+
+    /// <summary>
+    /// マガジン強化カード1枚ぶんの名前・説明・ボタンを更新する
+    /// </summary>
+    private void RefreshMagazineUpgradeCard(
+        AmmoType ammoType,
+        int addAmount,
+        int price,
+        TMP_Text nameText,
+        TMP_Text descText,
+        UnityEngine.UI.Button button,
+        TMP_Text buttonLabel)
+    {
+        if (nameText != null)
+        {
+            nameText.text = $"{UiText.AmmoName(ammoType)}マガジン強化 +{addAmount}";
+        }
+
+        if (descText != null)
+        {
+            if (_ammoController != null)
+            {
+                int currentCap = _ammoController.GetMagazineCapacity(ammoType);
+                descText.text = $"上限 {currentCap} → {currentCap + addAmount} 発（増えた分もすぐ装填！）";
+            }
+            else
+            {
+                descText.text = $"マガジン上限 +{addAmount} 発（増えた分もすぐ装填！）";
+            }
+        }
+
+        if (button != null)
+        {
+            button.interactable = _walletMoney >= price;
+        }
+
+        if (buttonLabel != null)
+        {
+            buttonLabel.text = UiText.Gold(price) + " で強化";
         }
     }
 }

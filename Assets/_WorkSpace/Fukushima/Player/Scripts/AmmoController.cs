@@ -29,6 +29,8 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     private InputAction _reloadAction;
     /// <summary>弾データを番号で取り出すための配列</summary>
     private AmmoData[] _ammoDatas;
+    /// <summary>弾種ごとのマガジンの大きさ（ショップの強化で増える。弾データ本体は書き換えない）</summary>
+    private int[] _magazineCapacity = new int[AmmoTypeCount];
     /// <summary>弾種ごとのマガジン残弾</summary>
     private int[] _magazine = new int[AmmoTypeCount];
     /// <summary>弾種ごとの予備弾</summary>
@@ -61,7 +63,8 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
                 continue;
             }
 
-            _magazine[i] = data.magazineSize;
+            _magazineCapacity[i] = data.magazineSize;
+            _magazine[i] = _magazineCapacity[i];
             _reserve[i] = data.initialReserveAmmo;
         }
 
@@ -163,7 +166,7 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
         int index = (int)_selectedAmmo;
         AmmoData data = _ammoDatas[index];
         if (data == null || data.isInfiniteAmmo) return;            // 無限弾はリロード不要
-        if (_magazine[index] >= data.magazineSize) return;           // もう満タン
+        if (_magazine[index] >= _magazineCapacity[index]) return;    // もう満タン
         if (!data.isInfiniteReserve && _reserve[index] <= 0) return; // 予備が無い
         _isReloading = true;
         _reloadTimer = 0f;
@@ -212,6 +215,29 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     public int GetReserve(AmmoType ammoType)
     {
         return _reserve[(int)ammoType];
+    }
+
+    /// <summary>
+    /// 弾種ごとのマガジンの大きさ（強化後の数）を返す（ゲージの表示用）
+    /// </summary>
+    public int GetMagazineCapacity(AmmoType ammoType)
+    {
+        return _magazineCapacity[(int)ammoType];
+    }
+
+    /// <summary>
+    /// マガジンの大きさを addAmount 発ぶん増やし、増えた分をすぐマガジンにも入れる（ショップの強化）
+    /// ※無限弾の弾種や、0 以下の増加量のときは何もしない
+    /// </summary>
+    public void UpgradeMagazine(AmmoType ammoType, int addAmount)
+    {
+        int index = (int)ammoType;
+        AmmoData data = _ammoDatas[index];
+        if (data == null || data.isInfiniteAmmo || addAmount <= 0) return;
+        _magazineCapacity[index] += addAmount;
+        _magazine[index] += addAmount;
+        // HUD などへ新しい残弾を知らせる
+        RaiseCount(ammoType);
     }
 
     public void Pause()
@@ -290,7 +316,7 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
         }
 
         // 足りない分だけ予備から移す（予備が少なければ、あるだけ）
-        int need = data.magazineSize - _magazine[index];
+        int need = _magazineCapacity[index] - _magazine[index];
         int amount = data.isInfiniteReserve ? need : Mathf.Min(need, _reserve[index]);
         _magazine[index] += amount;
         if (!data.isInfiniteReserve)
@@ -326,7 +352,7 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
         bool isReloadingThis = _isReloading && ammoType == _selectedAmmo;
         if (!isReloadingThis)
         {
-            int space = data.magazineSize - _magazine[index];
+            int space = _magazineCapacity[index] - _magazine[index];
             int toMagazine = Mathf.Clamp(amount, 0, space);
             _magazine[index] += toMagazine;
             amount -= toMagazine;

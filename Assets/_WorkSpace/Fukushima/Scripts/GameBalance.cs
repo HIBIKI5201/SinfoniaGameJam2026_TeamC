@@ -17,6 +17,16 @@ public class GameBalance : ScriptableObject
     [Tooltip("周回間ショップの体力回復で、1回に回復する体力")]
     [SerializeField] private int _healAmount = 1;
 
+    [Header("ショップ：マガジン強化")]
+    [Tooltip("種マガジン強化で、マガジンの大きさが増える数（買った分、すぐマガジンにも入る）")]
+    [SerializeField, Min(1)] private int _seedMagUpgradeAmount = 10;
+    [Tooltip("種マガジン強化の値段（G）")]
+    [SerializeField, Min(0)] private int _seedMagUpgradePrice = 300;
+    [Tooltip("肥料マガジン強化で、マガジンの大きさが増える数（買った分、すぐマガジンにも入る）")]
+    [SerializeField, Min(1)] private int _fertilizerMagUpgradeAmount = 2;
+    [Tooltip("肥料マガジン強化の値段（G）")]
+    [SerializeField, Min(0)] private int _fertilizerMagUpgradePrice = 600;
+
     /// <summary>作物が完全に育つまでに水を当てる回数</summary>
     public int WaterHitsToGrow => _waterHitsToGrow;
     /// <summary>害獣を倒したときにもらえる肥料の数</summary>
@@ -25,6 +35,14 @@ public class GameBalance : ScriptableObject
     public int MaxLap => _maxLap;
     /// <summary>ショップの体力回復で回復する量</summary>
     public int HealAmount => _healAmount;
+    /// <summary>種マガジン強化で増える数</summary>
+    public int SeedMagUpgradeAmount => _seedMagUpgradeAmount;
+    /// <summary>種マガジン強化の値段</summary>
+    public int SeedMagUpgradePrice => _seedMagUpgradePrice;
+    /// <summary>肥料マガジン強化で増える数</summary>
+    public int FertilizerMagUpgradeAmount => _fertilizerMagUpgradeAmount;
+    /// <summary>肥料マガジン強化の値段</summary>
+    public int FertilizerMagUpgradePrice => _fertilizerMagUpgradePrice;
 
     /// <summary>読み込んだ設定を覚えておく（毎回探さないため）</summary>
     private static GameBalance _instance;

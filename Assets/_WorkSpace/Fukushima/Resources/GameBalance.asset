@@ -16,3 +16,7 @@ MonoBehaviour:
   _pestRewardFertilizer: 1
   _maxLap: 6
   _healAmount: 1
+  _seedMagUpgradeAmount: 10
+  _seedMagUpgradePrice: 300
+  _fertilizerMagUpgradeAmount: 2
+  _fertilizerMagUpgradePrice: 600

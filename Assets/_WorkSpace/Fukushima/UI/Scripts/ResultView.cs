@@ -9,6 +9,8 @@ public class ResultView : MonoBehaviour
     [Header("表示")]
     [Tooltip("「ステージクリア！」/「ゲームオーバー」を表示するテキスト")]
     [SerializeField] private TMP_Text _headlineText;
+    [Tooltip("ゲームオーバーの理由（畑全滅 / 体力切れ）を表示するテキスト。クリアしたときは隠す")]
+    [SerializeField] private TMP_Text _reasonText;
     [Tooltip("最終出荷額を表示するテキスト")]
     [SerializeField] private TMP_Text _scoreText;
     [Tooltip("到達した周回を表示するテキスト")]
@@ -81,6 +83,15 @@ public class ResultView : MonoBehaviour
         {
             _headlineText.text = isCleared ? "ステージクリア！" : "ゲームオーバー";
             _headlineText.color = isCleared ? _clearColor : _gameOverColor;
+        }
+
+        if (_reasonText != null)
+        {
+            // クリアしたときは理由を出さない。ゲームオーバーのときは、畑全滅か体力切れかを出し分ける
+            _reasonText.gameObject.SetActive(!isCleared);
+            _reasonText.text = GameModeConfig.IsAllFieldsRuined
+                ? "すべての畑が荒らされてしまった…"
+                : "体力が尽きてしまった…";
         }
 
         if (_scoreText != null)

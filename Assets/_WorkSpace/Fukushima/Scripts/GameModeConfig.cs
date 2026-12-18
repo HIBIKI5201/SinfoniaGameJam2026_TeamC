@@ -10,4 +10,10 @@ public static class GameModeConfig
 
     /// <summary>エンドレス（無限周回）モードか</summary>
     public static bool IsEndlessMode { get; set; } = false;
+
+    /// <summary>
+    /// ゲームオーバーの理由が「植えられる畑がなくなった（畑全滅）」か（false なら体力切れ）
+    /// ※リザルト画面で、ゲームオーバーの理由を出し分けるために使う。新しいゲームを始めるときに false へ戻す
+    /// </summary>
+    public static bool IsAllFieldsRuined { get; set; } = false;
 }
