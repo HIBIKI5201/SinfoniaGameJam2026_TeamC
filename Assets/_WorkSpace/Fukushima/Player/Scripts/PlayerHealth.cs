@@ -31,6 +31,8 @@ public class PlayerHealth : MonoBehaviour, IPlayerDamageable, IGameplayPausable
 
     /// <summary>今の HP</summary>
     public int CurrentHp => _currentHp;
+    /// <summary>最大 HP</summary>
+    public int MaxHp => _maxHp;
     /// <summary>無敵中か</summary>
     public bool IsInvincible => _invincibleTimer > 0f;
     /// <summary>死亡済みか</summary>
@@ -89,6 +91,17 @@ public class PlayerHealth : MonoBehaviour, IPlayerDamageable, IGameplayPausable
         }
 
         _invincibleTimer = _invincibleSeconds;
+    }
+
+    /// <summary>
+    /// HP を回復する（最大 HP まで）。もう満タン・死亡済みなら何もせず false を返す
+    /// </summary>
+    public bool Heal(int amount)
+    {
+        if (_isDead || amount <= 0 || _currentHp >= _maxHp) return false;
+        _currentHp = Mathf.Min(_currentHp + amount, _maxHp);
+        GameEvents.RaisePlayerHpChanged(_currentHp, _maxHp);
+        return true;
     }
 
     public void Pause()

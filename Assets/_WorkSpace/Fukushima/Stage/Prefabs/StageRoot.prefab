@@ -1327,6 +1327,8 @@ MonoBehaviour:
   - {fileID: 3540357624251377196}
   - {fileID: 2617883422140612276}
   - {fileID: 4328298290240052306}
+  _damagedMarkerPrefab: {fileID: 2111166484439249507, guid: 598158ffd464e9a4c97fa3036a284279, type: 3}
+  _markerOffset: {x: 0, y: 0.1, z: 0}
 --- !u!1 &1497073006927699690
 GameObject:
   m_ObjectHideFlags: 0
@@ -7581,9 +7583,17 @@ MonoBehaviour:
     flyingMin: 0
     flyingMax: 0
   - groundMin: 2
+    groundMax: 3
+    flyingMin: 1
+    flyingMax: 1
+  - groundMin: 2
     groundMax: 4
     flyingMin: 1
     flyingMax: 2
+  - groundMin: 3
+    groundMax: 4
+    flyingMin: 2
+    flyingMax: 3
   - groundMin: 3
     groundMax: 5
     flyingMin: 2
@@ -7592,6 +7602,8 @@ MonoBehaviour:
     groundMax: 6
     flyingMin: 3
     flyingMax: 4
+  _endlessStepLaps: 2
+  _endlessMaxExtra: 4
   _groundPestPrefab: {fileID: 6496150146007806127, guid: f75895aa393a5b54d804e046edec26cc, type: 3}
   _flyingPestPrefab: {fileID: 7304952615391593986, guid: 574eb1b7ebc80d44c8b154d32ba354f8, type: 3}
   _startX: 0

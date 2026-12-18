@@ -7,8 +7,10 @@ using UnityEngine;
 public class TitleView : MonoBehaviour
 {
     [Header("ボタン")]
-    [Tooltip("ゲームを始めるボタン")]
+    [Tooltip("ゲームを始めるボタン（通常モード・6周）")]
     [SerializeField] private UnityEngine.UI.Button _startButton;
+    [Tooltip("エンドレス（無限周回）モードで始めるボタン")]
+    [SerializeField] private UnityEngine.UI.Button _endlessButton;
     [Tooltip("ゲームを終了するボタン")]
     [SerializeField] private UnityEngine.UI.Button _quitButton;
 
@@ -21,6 +23,11 @@ public class TitleView : MonoBehaviour
         if (_startButton != null)
         {
             _startButton.onClick.AddListener(OnClickStart);
+        }
+
+        if (_endlessButton != null)
+        {
+            _endlessButton.onClick.AddListener(OnClickEndless);
         }
 
         if (_quitButton != null)
@@ -41,6 +48,24 @@ public class TitleView : MonoBehaviour
     /// 「START」が押されたらゲームシーンへ進む
     /// </summary>
     private void OnClickStart()
+    {
+        GameModeConfig.IsEndlessMode = false;
+        GoToGame();
+    }
+
+    /// <summary>
+    /// 「エンドレス」が押されたら、無限周回モードでゲームシーンへ進む
+    /// </summary>
+    private void OnClickEndless()
+    {
+        GameModeConfig.IsEndlessMode = true;
+        GoToGame();
+    }
+
+    /// <summary>
+    /// ゲームシーンへ進む
+    /// </summary>
+    private void GoToGame()
     {
         if (_sceneTransitionManager == null)
         {

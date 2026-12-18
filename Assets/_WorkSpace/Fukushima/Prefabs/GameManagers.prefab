@@ -59,9 +59,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed673e936cd85974998b60fbc4c9c5c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameFlowManager
-  _maxLap: 4
+  _maxLap: 6
   _economyManager: {fileID: 3743984585152435422}
   _sceneTransitionManager: {fileID: 8194239512167287271}
+  _pestSpawner: {fileID: 0}
+  _fieldDamageApplier: {fileID: 0}
   _debugEscapedPests: 2
 --- !u!114 &8194239512167287271
 MonoBehaviour:

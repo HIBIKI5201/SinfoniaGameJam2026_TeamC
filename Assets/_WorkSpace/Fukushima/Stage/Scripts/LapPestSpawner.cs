@@ -35,10 +35,18 @@ public class LapPestSpawner : MonoBehaviour
     [SerializeField] private LapPestWave[] _waves = new LapPestWave[]
     {
         new LapPestWave(2, 3, 0, 0),    // 1周目：地上だけ
-        new LapPestWave(2, 4, 1, 2),    // 2周目
-        new LapPestWave(3, 5, 2, 3),    // 3周目
-        new LapPestWave(4, 6, 3, 4),    // 4周目
+        new LapPestWave(2, 3, 1, 1),    // 2周目：飛行が1体だけ出始める
+        new LapPestWave(2, 4, 1, 2),    // 3周目
+        new LapPestWave(3, 4, 2, 3),    // 4周目
+        new LapPestWave(3, 5, 2, 3),    // 5周目
+        new LapPestWave(4, 6, 3, 4),    // 6周目（通常モードの最終周）
     };
+
+    [Header("エンドレスモード（配列より先の周回）")]
+    [Tooltip("最後の要素より先の周回で、何周ごとに地上・飛行を1体ずつ増やすか")]
+    [SerializeField] private int _endlessStepLaps = 2;
+    [Tooltip("エンドレスで増やす数の上限（地上・飛行それぞれ、最後の要素から何体まで増やすか）")]
+    [SerializeField] private int _endlessMaxExtra = 4;
 
     [Header("害獣のPrefab")]
     [Tooltip("地上害獣のPrefab（GroundPest）")]
@@ -139,9 +147,17 @@ public class LapPestSpawner : MonoBehaviour
         // 周回数を配列の番号にする（範囲外なら最初 / 最後の要素を使う）
         int index = Mathf.Clamp(currentLap - 1, 0, _waves.Length - 1);
         LapPestWave wave = _waves[index];
+        // 配列より先の周回（エンドレスモード）では、_endlessStepLaps 周ごとに 1 体ずつ増やす（上限あり）
+        int lapsOver = currentLap - _waves.Length;
+        int extra = 0;
+        if (lapsOver > 0 && _endlessStepLaps > 0)
+        {
+            extra = Mathf.Min((lapsOver + _endlessStepLaps - 1) / _endlessStepLaps, _endlessMaxExtra);
+        }
+
         // Random.Range(int, int) は最大値を含まないので +1 する
-        int groundCount = Random.Range(wave.groundMin, wave.groundMax + 1);
-        int flyingCount = Random.Range(wave.flyingMin, wave.flyingMax + 1);
+        int groundCount = Random.Range(wave.groundMin, wave.groundMax + 1) + extra;
+        int flyingCount = Random.Range(wave.flyingMin, wave.flyingMax + 1) + extra;
         SpawnPests(_groundPestPrefab, groundCount, _groundY, _groundY);
         SpawnPests(_flyingPestPrefab, flyingCount, _flyingMinY, _flyingMaxY);
         Debug.Log($"[LapPestSpawner] Lap {currentLap}：地上 {groundCount}体 / 飛行 {flyingCount}体 を出現（実際に置けた数 {GetRemainingPestCount()}体）");

@@ -25,5 +25,5 @@ MonoBehaviour:
   growthPower: 2
   baseDamage: 1
   canBuyInShop: 1
-  shopPrice: 1000
+  shopPrice: 400
   shopRefillAmount: 5

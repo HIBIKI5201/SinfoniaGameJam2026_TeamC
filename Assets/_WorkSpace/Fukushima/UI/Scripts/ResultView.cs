@@ -70,7 +70,9 @@ public class ResultView : MonoBehaviour
 
         if (_reachedLapText != null)
         {
-            _reachedLapText.text = $"REACHED LAP {GameResultData.ReachedLap}";
+            _reachedLapText.text = GameModeConfig.IsEndlessMode
+                ? $"到達周回：{GameResultData.ReachedLap} 周（エンドレス）"
+                : $"到達周回：{GameResultData.ReachedLap} / {GameModeConfig.DefaultMaxLap} 周";
         }
     }
 

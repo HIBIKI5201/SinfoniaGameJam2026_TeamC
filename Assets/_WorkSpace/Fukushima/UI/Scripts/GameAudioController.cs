@@ -106,7 +106,7 @@ public class GameAudioController : MonoBehaviour
 
     private void HandleAmmoRefilled(AmmoType type, int amount)
     {
-        // 弾の補充はショップ購入のときに来る
+        // 弾の補充は、ショップで買ったときと、害獣を倒して肥料をもらったときに来る
         PlaySe(_buySe);
     }
 
@@ -132,6 +132,11 @@ public class GameAudioController : MonoBehaviour
         if (_lastHp >= 0 && currentHp < _lastHp)
         {
             PlaySe(_damageSe);
+        }
+        else if (_lastHp >= 0 && currentHp > _lastHp)
+        {
+            // HP が増えるのはショップで体力回復を買ったときなので、購入の音を鳴らす
+            PlaySe(_buySe);
         }
 
         _lastHp = currentHp;

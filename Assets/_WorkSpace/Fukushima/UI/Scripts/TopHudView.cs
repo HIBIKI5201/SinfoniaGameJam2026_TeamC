@@ -62,12 +62,13 @@ public class TopHudView : MonoBehaviour
     {
         if (_lapText != null)
         {
-            _lapText.text = $"LAP {currentLap} / {maxLap}";
+            // maxLap が 0 以下ならエンドレスモード
+            _lapText.text = maxLap > 0 ? $"周回 {currentLap} / {maxLap}" : $"周回 {currentLap}（無限）";
         }
 
         if (_lapBarFill != null)
         {
-            _lapBarFill.fillAmount = maxLap > 0 ? (float)currentLap / maxLap : 0f;
+            _lapBarFill.fillAmount = maxLap > 0 ? (float)currentLap / maxLap : 1f;
         }
     }
 

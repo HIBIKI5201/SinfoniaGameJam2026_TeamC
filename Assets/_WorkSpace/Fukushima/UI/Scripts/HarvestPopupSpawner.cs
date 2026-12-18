@@ -1,7 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// 作物を収穫したときに、その場所へ「+$500」のポップアップを出すクラス
+/// 作物を収穫したときに、その場所へ「+500 G」のポップアップを出すクラス
+/// ほかのクラスから ShowPopup を呼ぶと、好きな文字・色のポップアップも出せる（「肥料 +1」など）
 /// ※Canvas は Screen Space - Overlay を前提にしている
 /// </summary>
 public class HarvestPopupSpawner : MonoBehaviour
@@ -28,9 +29,29 @@ public class HarvestPopupSpawner : MonoBehaviour
     /// </summary>
     private void HandleCropHarvested(int rewardAmount, Vector3 worldPos)
     {
+        HarvestPopupItem popup = CreatePopup(worldPos);
+        if (popup == null) return;
+        popup.Setup(rewardAmount);
+    }
+
+    /// <summary>
+    /// 好きな文字・色のポップアップを、ワールド座標の位置に出す
+    /// </summary>
+    public void ShowPopup(string message, Color color, Vector3 worldPos)
+    {
+        HarvestPopupItem popup = CreatePopup(worldPos);
+        if (popup == null) return;
+        popup.SetupText(message, color);
+    }
+
+    /// <summary>
+    /// ワールド座標の位置に、ポップアップを1つ作って返す（作れないときは null）
+    /// </summary>
+    private HarvestPopupItem CreatePopup(Vector3 worldPos)
+    {
         if (_popupTemplate == null || _popupParent == null)
         {
-            return;
+            return null;
         }
 
         Camera cam = _worldCamera;
@@ -50,6 +71,6 @@ public class HarvestPopupSpawner : MonoBehaviour
         // Overlay の Canvas では、position に画面のピクセル座標をそのまま入れればよい
         popup.transform.position = new Vector3(screenPos.x, screenPos.y, 0f);
         popup.gameObject.SetActive(true);
-        popup.Setup(rewardAmount);
+        return popup;
     }
 }

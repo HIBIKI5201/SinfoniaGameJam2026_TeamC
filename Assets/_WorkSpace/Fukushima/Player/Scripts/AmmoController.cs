@@ -314,13 +314,24 @@ public class AmmoController : MonoBehaviour, IGameplayPausable
     }
 
     /// <summary>
-    /// ショップで弾を買ったら予備弾を増やす（最大数まで）
+    /// 弾をもらったら（ショップで買った・害獣を倒した）、まずマガジンの空きへ直接入れ、
+    /// あふれた分を予備弾へ入れる（予備は最大数まで）。リロード待ちなしですぐ撃てるようにするため
+    /// ※その弾をリロード中のときは、リロードとぶつからないよう全部予備へ入れる
     /// </summary>
     private void HandleAmmoRefilled(AmmoType ammoType, int amount)
     {
         int index = (int)ammoType;
         AmmoData data = _ammoDatas[index];
         if (data == null || data.isInfiniteAmmo || data.isInfiniteReserve) return;
+        bool isReloadingThis = _isReloading && ammoType == _selectedAmmo;
+        if (!isReloadingThis)
+        {
+            int space = data.magazineSize - _magazine[index];
+            int toMagazine = Mathf.Clamp(amount, 0, space);
+            _magazine[index] += toMagazine;
+            amount -= toMagazine;
+        }
+
         _reserve[index] = Mathf.Min(_reserve[index] + amount, data.maxReserveAmmo);
         RaiseCount(ammoType);
     }

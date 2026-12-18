@@ -12,6 +12,10 @@ public class Bullet : MonoBehaviour, IGameplayPausable
     [SerializeField] private float _lifeTime = 5f;
     [Tooltip("畑・害獣・床に当たったときに出す演出（空なら何も出さない。弾の色に塗る）")]
     [SerializeField] private GameObject _hitEffectPrefab;
+    [Tooltip("害獣を倒したときにもらえる肥料の弾の数")]
+    [SerializeField] private int _pestRewardFertilizer = 1;
+    [Tooltip("害獣を倒したときに出す「肥料 +1」の文字の色")]
+    [SerializeField] private Color _pestRewardColor = new Color(0.42f, 0.77f, 0.23f);
 
     private Rigidbody2D _rb;
     private SpriteRenderer _spriteRenderer;
@@ -65,7 +69,14 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         if (other.TryGetComponent<IBulletTarget>(out IBulletTarget target))
         {
             _hasHit = true;
+            // 害獣かどうかは、当てる前に調べておく（当てると害獣は消えてしまうため）
+            bool isPest = other.GetComponent<GroundPest>() != null || other.GetComponent<FlyingPest>() != null;
             target.OnHitByBullet(_ammoType);
+            if (isPest)
+            {
+                RewardPestKill();
+            }
+
             SpawnHitEffect();
             Destroy(gameObject);
             return;
@@ -106,6 +117,19 @@ public class Bullet : MonoBehaviour, IGameplayPausable
         _isPaused = false;
         _rb.simulated = true;
         _rb.linearVelocity = _savedVelocity;
+    }
+
+    /// <summary>
+    /// 害獣を倒したごほうびに肥料をもらい、その場所に「肥料 +1」を出す（害獣は1発で倒れる）
+    /// </summary>
+    private void RewardPestKill()
+    {
+        GameEvents.RaiseAmmoRefilled(AmmoType.Fertilizer, _pestRewardFertilizer);
+        HarvestPopupSpawner popupSpawner = FindFirstObjectByType<HarvestPopupSpawner>();
+        if (popupSpawner != null)
+        {
+            popupSpawner.ShowPopup("肥料 +" + _pestRewardFertilizer, _pestRewardColor, transform.position);
+        }
     }
 
     /// <summary>

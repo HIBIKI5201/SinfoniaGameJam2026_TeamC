@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class GameFlowManager : MonoBehaviour
 {
-    [Tooltip("最大周回数")]
-    [SerializeField] private int _maxLap = 4;
+    [Tooltip("最大周回数（通常モード。エンドレスモードでは使わない）")]
+    [SerializeField] private int _maxLap = GameModeConfig.DefaultMaxLap;
     [Header("参照")]
     [SerializeField] private EconomyManager _economyManager;
     [SerializeField] private SceneTransitionManager _sceneTransitionManager;
@@ -54,7 +54,15 @@ public class GameFlowManager : MonoBehaviour
         // ポーズ解除
         Fermata.SetPause<IGameplayPausable>(false);
         // 現在周回数を通知
-        GameEvents.RaiseLapChanged(_currentLap, _maxLap);
+        GameEvents.RaiseLapChanged(_currentLap, GetNotifyMaxLap());
+    }
+
+    /// <summary>
+    /// 周回の通知に使う最大周回数（エンドレスモードでは 0 を送り、「無限」の合図にする）
+    /// </summary>
+    private int GetNotifyMaxLap()
+    {
+        return GameModeConfig.IsEndlessMode ? 0 : _maxLap;
     }
 
     /// <summary>
@@ -68,13 +76,14 @@ public class GameFlowManager : MonoBehaviour
         int escapedPests = _pestSpawner != null ? _pestSpawner.GetRemainingPestCount() : _debugEscapedPests;
         _pendingEscapedPests = escapedPests;        // 次の周へ進むときに畑を減らすため覚えておく
 
-        if (_currentLap >=  _maxLap)
+        // エンドレスモードでは最大周回数で終わらず、ずっとショップへ進む
+        if (!GameModeConfig.IsEndlessMode && _currentLap >= _maxLap)
         {
             _isGameFinished = true;                                                         // ゴールフラグを立てる
             // スコア保存
             int score = _economyManager != null ? _economyManager.TotalShipmentScore : 0;   // スコアを EconomyManager から読み取る
             GameResultData.SetResult(score, true, _currentLap);                             // リザルトデータを保存する
-            Debug.Log("4周完走 クリア");
+            Debug.Log($"{_maxLap}周完走 クリア");
             // リザルトシーンへ遷移
             if (_sceneTransitionManager != null) _sceneTransitionManager.GoToResult();
         }   // 最大周回数に達した場合
@@ -85,7 +94,21 @@ public class GameFlowManager : MonoBehaviour
             int damagedPlots = _fieldDamageApplier != null ? _fieldDamageApplier.PreviewDamageCount(escapedPests) : escapedPests;
             // 通知する
             GameEvents.RaiseLapSummaryReady(_currentLap, escapedPests, damagedPlots);
-        }   // 1～3週目の場合
+        }   // 最後の周より前（エンドレスでは毎周）の場合
+    }
+
+    /// <summary>
+    /// エンドレスモードで、ショップの「ここで終了」が押されたときにクリア扱いでリザルトへ進む
+    /// </summary>
+    public void FinishEndlessRun()
+    {
+        if (_isGameFinished || !_isInShop) return;  // ゲーム終了済み、ショップ中じゃないなら何もしない
+        _isGameFinished = true;
+        _isInShop = false;
+        int score = _economyManager != null ? _economyManager.TotalShipmentScore : 0;
+        GameResultData.SetResult(score, true, _currentLap);
+        Debug.Log($"エンドレス {_currentLap}周で終了");
+        if (_sceneTransitionManager != null) _sceneTransitionManager.GoToResult();
     }
 
     /// <summary>
@@ -104,7 +127,7 @@ public class GameFlowManager : MonoBehaviour
         _pendingEscapedPests = 0;                   // 使い終わったので0に戻す
         _currentLap++;                              // 周回数を増やす
         // 通知
-        GameEvents.RaiseLapChanged(_currentLap, _maxLap);   // 現在の周回と最大周回数を通知
+        GameEvents.RaiseLapChanged(_currentLap, GetNotifyMaxLap());   // 現在の周回と最大周回数を通知
         // ポーズ解除
         Fermata.SetPause<IGameplayPausable>(false);         // 一時停止を解除
     }

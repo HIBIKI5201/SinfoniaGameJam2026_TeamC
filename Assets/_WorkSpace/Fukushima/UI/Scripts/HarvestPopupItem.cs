@@ -42,7 +42,19 @@ public class HarvestPopupItem : MonoBehaviour
     {
         if (_text != null)
         {
-            _text.text = $"+${rewardAmount}";
+            _text.text = $"+{rewardAmount} G";
+        }
+    }
+
+    /// <summary>
+    /// 好きな文字と色を設定する（「肥料 +1」など）
+    /// </summary>
+    public void SetupText(string message, Color color)
+    {
+        if (_text != null)
+        {
+            _text.text = message;
+            _text.color = color;
         }
     }
 }

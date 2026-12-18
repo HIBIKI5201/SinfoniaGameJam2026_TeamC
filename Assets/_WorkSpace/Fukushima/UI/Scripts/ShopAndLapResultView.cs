@@ -21,6 +21,30 @@ public class ShopAndLapResultView : MonoBehaviour
     [Tooltip("所持金を表示するテキスト")]
     [SerializeField] private TMP_Text _walletText;
 
+    [Header("被害レポート")]
+    [Tooltip("被害レポートの背景（被害なしは緑、被害ありは赤に塗る。空なら塗らない）")]
+    [SerializeField] private UnityEngine.UI.Image _damageReportBack;
+    [Tooltip("被害がないときの色")]
+    [SerializeField] private Color _noDamageColor = new Color(0.31f, 0.66f, 0.27f);
+    [Tooltip("被害があるときの色")]
+    [SerializeField] private Color _damageColor = new Color(0.85f, 0.27f, 0.21f);
+    [Tooltip("畑1マスあたりの損失の目安（作物1つの値段）")]
+    [SerializeField] private int _lossPerPlot = 500;
+
+    [Header("体力回復")]
+    [Tooltip("体力回復を買うボタン")]
+    [SerializeField] private UnityEngine.UI.Button _healButton;
+    [Tooltip("体力回復ボタンの文字")]
+    [SerializeField] private TMP_Text _healButtonLabel;
+    [Tooltip("体力回復の値段")]
+    [SerializeField] private int _healPrice = 500;
+    [Tooltip("1回で回復する量")]
+    [SerializeField] private int _healAmount = 1;
+
+    [Header("エンドレスモード")]
+    [Tooltip("ここで終了してリザルトへ進むボタン（エンドレスモードのときだけ出す）")]
+    [SerializeField] private UnityEngine.UI.Button _finishButton;
+
     [Header("ショップ（3つの配列は同じ順番で並べる）")]
     [Tooltip("ショップで売る弾データ（canBuyInShop が ON のもの）")]
     [SerializeField] private AmmoData[] _shopItems;
@@ -34,9 +58,17 @@ public class ShopAndLapResultView : MonoBehaviour
     [Header("参照（空なら自動で探す）")]
     [Tooltip("購入処理を行う EconomyManager")]
     [SerializeField] private EconomyManager _economyManager;
+    [Tooltip("体力回復を行う PlayerHealth")]
+    [SerializeField] private PlayerHealth _playerHealth;
+    [Tooltip("エンドレスを終わらせる GameFlowManager")]
+    [SerializeField] private GameFlowManager _gameFlowManager;
 
     /// <summary>今の所持金（購入ボタンを押せるかの判定に使う）</summary>
     private int _walletMoney = 0;
+    /// <summary>今の HP</summary>
+    private int _currentHp = 0;
+    /// <summary>最大 HP</summary>
+    private int _maxHp = 0;
 
     private void Awake()
     {
@@ -58,6 +90,16 @@ public class ShopAndLapResultView : MonoBehaviour
             _nextLapButton.onClick.AddListener(OnClickNextLap);
         }
 
+        if (_healButton != null)
+        {
+            _healButton.onClick.AddListener(OnClickHeal);
+        }
+
+        if (_finishButton != null)
+        {
+            _finishButton.onClick.AddListener(OnClickFinish);
+        }
+
         SetupBuyButtonLabels();
         RefreshShop();
         if (_panelRoot != null)
@@ -70,12 +112,14 @@ public class ShopAndLapResultView : MonoBehaviour
     {
         GameEvents.OnLapSummaryReady += HandleLapSummaryReady;
         GameEvents.OnMoneyChanged += HandleMoneyChanged;
+        GameEvents.OnPlayerHpChanged += HandlePlayerHpChanged;
     }
 
     private void OnDisable()
     {
         GameEvents.OnLapSummaryReady -= HandleLapSummaryReady;
         GameEvents.OnMoneyChanged -= HandleMoneyChanged;
+        GameEvents.OnPlayerHpChanged -= HandlePlayerHpChanged;
     }
 
     private void Start()
@@ -84,6 +128,16 @@ public class ShopAndLapResultView : MonoBehaviour
         if (_economyManager == null)
         {
             _economyManager = FindFirstObjectByType<EconomyManager>();
+        }
+
+        if (_playerHealth == null)
+        {
+            _playerHealth = FindFirstObjectByType<PlayerHealth>();
+        }
+
+        if (_gameFlowManager == null)
+        {
+            _gameFlowManager = FindFirstObjectByType<GameFlowManager>();
         }
     }
 
@@ -94,17 +148,14 @@ public class ShopAndLapResultView : MonoBehaviour
     {
         if (_lapResultText != null)
         {
-            _lapResultText.text = $"LAP {lap} CLEAR";
+            _lapResultText.text = $"第 {lap} 周 クリア！";
         }
 
-        if (_escapedPestsText != null)
+        ShowDamageReport(escapedPests, damagedPlots);
+        // エンドレスモードのときだけ「ここで終了」を出す
+        if (_finishButton != null)
         {
-            _escapedPestsText.text = $"ESCAPED PESTS: {escapedPests}";
-        }
-
-        if (_damagedPlotsText != null)
-        {
-            _damagedPlotsText.text = $"DAMAGED PLOTS: {damagedPlots}";
+            _finishButton.gameObject.SetActive(GameModeConfig.IsEndlessMode);
         }
 
         RefreshShop();
@@ -112,6 +163,74 @@ public class ShopAndLapResultView : MonoBehaviour
         {
             _panelRoot.SetActive(true);
         }
+    }
+
+    /// <summary>
+    /// 被害レポートを出す（被害なしは緑で褒め、被害ありは赤で損失をはっきり見せる）
+    /// </summary>
+    private void ShowDamageReport(int escapedPests, int damagedPlots)
+    {
+        bool hasDamage = escapedPests > 0;
+        if (_escapedPestsText != null)
+        {
+            _escapedPestsText.text = hasDamage ? $"逃げられた害獣：{escapedPests} 体" : "害獣をすべて撃退！";
+        }
+
+        if (_damagedPlotsText != null)
+        {
+            if (!hasDamage)
+            {
+                _damagedPlotsText.text = "畑の被害なし！";
+            }
+            else if (damagedPlots > 0)
+            {
+                _damagedPlotsText.text = $"荒らされた畑：{damagedPlots} マス（約 -{damagedPlots * _lossPerPlot:N0} G 相当の損失！）";
+            }
+            else
+            {
+                _damagedPlotsText.text = "荒らされた畑：0 マス（育った畑がなかった）";
+            }
+        }
+
+        if (_damageReportBack != null)
+        {
+            _damageReportBack.color = hasDamage ? _damageColor : _noDamageColor;
+        }
+    }
+
+    /// <summary>
+    /// HP が変わったら覚えておき、体力回復ボタンを更新する
+    /// </summary>
+    private void HandlePlayerHpChanged(int currentHp, int maxHp)
+    {
+        _currentHp = currentHp;
+        _maxHp = maxHp;
+        RefreshShop();
+    }
+
+    /// <summary>
+    /// 体力回復ボタンが押されたら、お金を払って HP を回復する
+    /// </summary>
+    private void OnClickHeal()
+    {
+        if (_economyManager == null || _playerHealth == null) return;
+        if (_playerHealth.CurrentHp >= _playerHealth.MaxHp) return;   // 満タンなら買わない（お金も減らさない）
+        if (!_economyManager.TrySpendMoney(_healPrice)) return;       // お金が足りない
+        _playerHealth.Heal(_healAmount);
+    }
+
+    /// <summary>
+    /// 「ここで終了」が押されたら、エンドレスを終わってリザルトへ進む
+    /// </summary>
+    private void OnClickFinish()
+    {
+        if (_gameFlowManager == null) return;
+        if (_panelRoot != null)
+        {
+            _panelRoot.SetActive(false);
+        }
+
+        _gameFlowManager.FinishEndlessRun();
     }
 
     /// <summary>
@@ -193,6 +312,18 @@ public class ShopAndLapResultView : MonoBehaviour
             // 売り物があり、ショップで買える設定で、お金が足りているときだけ押せる
             bool canBuy = item != null && item.canBuyInShop && _walletMoney >= item.shopPrice;
             _buyButtons[i].interactable = canBuy;
+        }
+
+        // 体力回復：HP が減っていて、お金が足りるときだけ押せる
+        bool isFullHp = _currentHp >= _maxHp;
+        if (_healButton != null)
+        {
+            _healButton.interactable = !isFullHp && _walletMoney >= _healPrice;
+        }
+
+        if (_healButtonLabel != null)
+        {
+            _healButtonLabel.text = isFullHp ? "体力回復\n（満タン）" : $"体力回復 +{_healAmount}\n{_healPrice} G";
         }
     }
 }
